@@ -21,7 +21,7 @@
         "registry": "https://registry.npmjs.org"
     },
     "homepage": "https://trezoaplex.com",
-    "repository": "https://github.com/metaplex-foundation/tpl-token-auth-rules.git",
+    "repository": "https://github.com/trezoaplex-foundation/tpl-token-auth-rules.git",
     "author": "Trezoaplex Maintainers <contact@trezoaplex.com>",
     "license": "Apache-2.0",
     "dependencies": {
