@@ -1,4 +1,4 @@
-import type { PublicKey } from '@solana/web3.js';
+import type { PublicKey } from '@trezoa/web3.js';
 
 export type Base58PublicKey = string;
 

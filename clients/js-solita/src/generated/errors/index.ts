@@ -155,24 +155,24 @@ createErrorFromCodeLookup.set(0x6, () => new PayerIsNotSignerError());
 createErrorFromNameLookup.set('PayerIsNotSigner', () => new PayerIsNotSignerError());
 
 /**
- * NotImplemented: 'Not implemented'
+ * NotItplemented: 'Not itplemented'
  *
  * @category Errors
  * @category generated
  */
-export class NotImplementedError extends Error {
+export class NotItplementedError extends Error {
   readonly code: number = 0x7;
-  readonly name: string = 'NotImplemented';
+  readonly name: string = 'NotItplemented';
   constructor() {
-    super('Not implemented');
+    super('Not itplemented');
     if (typeof Error.captureStackTrace === 'function') {
-      Error.captureStackTrace(this, NotImplementedError);
+      Error.captureStackTrace(this, NotItplementedError);
     }
   }
 }
 
-createErrorFromCodeLookup.set(0x7, () => new NotImplementedError());
-createErrorFromNameLookup.set('NotImplemented', () => new NotImplementedError());
+createErrorFromCodeLookup.set(0x7, () => new NotItplementedError());
+createErrorFromNameLookup.set('NotItplemented', () => new NotItplementedError());
 
 /**
  * BorshSerializationError: 'Borsh serialization error'

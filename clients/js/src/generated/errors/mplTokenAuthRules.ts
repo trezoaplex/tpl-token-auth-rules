@@ -6,7 +6,7 @@
  * @see https://github.com/metaplex-foundation/kinobi
  */
 
-import { Program, ProgramError } from '@metaplex-foundation/umi';
+import { Program, ProgramError } from '@trezoaplex-foundation/umi';
 
 type ProgramErrorConstructor = new (
   program: Program,
@@ -109,18 +109,18 @@ export class PayerIsNotSignerError extends ProgramError {
 codeToErrorMap.set(0x6, PayerIsNotSignerError);
 nameToErrorMap.set('PayerIsNotSigner', PayerIsNotSignerError);
 
-/** NotImplemented: Not implemented */
-export class NotImplementedError extends ProgramError {
-  readonly name: string = 'NotImplemented';
+/** NotItplemented: Not itplemented */
+export class NotItplementedError extends ProgramError {
+  readonly name: string = 'NotItplemented';
 
   readonly code: number = 0x7; // 7
 
   constructor(program: Program, cause?: Error) {
-    super('Not implemented', program, cause);
+    super('Not itplemented', program, cause);
   }
 }
-codeToErrorMap.set(0x7, NotImplementedError);
-nameToErrorMap.set('NotImplemented', NotImplementedError);
+codeToErrorMap.set(0x7, NotItplementedError);
+nameToErrorMap.set('NotItplemented', NotItplementedError);
 
 /** BorshSerializationError: Borsh serialization error */
 export class BorshSerializationErrorError extends ProgramError {

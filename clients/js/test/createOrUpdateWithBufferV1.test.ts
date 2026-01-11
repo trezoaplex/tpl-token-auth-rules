@@ -2,12 +2,12 @@ import {
   generateSigner,
   publicKey,
   publicKeyBytes,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import {
   AmountOperator,
   Key,
-  MPL_TOKEN_AUTH_RULES_PROGRAM_ID,
+  TPL_TOKEN_AUTH_RULES_PROGRAM_ID,
   RuleSet,
   RuleSetRevisionV1,
   RuleSetRevisionV2,
@@ -135,7 +135,7 @@ test('it can create a new rule set V1 with all rule types using a buffer', async
             {
               ProgramOwnedList: {
                 programs: [
-                  [...publicKeyBytes(MPL_TOKEN_AUTH_RULES_PROGRAM_ID)],
+                  [...publicKeyBytes(TPL_TOKEN_AUTH_RULES_PROGRAM_ID)],
                 ],
                 field: 'Source',
               },
@@ -172,7 +172,7 @@ test('it can create a new rule set V1 with all rule types using a buffer', async
                 rule: {
                   ProgramOwned: {
                     program: [
-                      ...publicKeyBytes(MPL_TOKEN_AUTH_RULES_PROGRAM_ID),
+                      ...publicKeyBytes(TPL_TOKEN_AUTH_RULES_PROGRAM_ID),
                     ],
                     field: 'Destination',
                   },
@@ -201,14 +201,14 @@ test('it can create a new rule set V1 with all rule types using a buffer', async
             },
             {
               PDAMatch: {
-                program: [...publicKeyBytes(MPL_TOKEN_AUTH_RULES_PROGRAM_ID)],
+                program: [...publicKeyBytes(TPL_TOKEN_AUTH_RULES_PROGRAM_ID)],
                 pda_field: 'Destination',
                 seeds_field: 'Seed',
               },
             },
             {
               ProgramOwned: {
-                program: [...publicKeyBytes(MPL_TOKEN_AUTH_RULES_PROGRAM_ID)],
+                program: [...publicKeyBytes(TPL_TOKEN_AUTH_RULES_PROGRAM_ID)],
                 field: 'Source',
               },
             },
@@ -308,7 +308,7 @@ test('it can create a new rule set V2 with all rule types using a buffer', async
         ]),
         notV2(amountV2('Amount', '=', 1)),
         pubkeyMatchV2('Destination', generateSigner(umi).publicKey),
-        programOwnedListV2('Source', [MPL_TOKEN_AUTH_RULES_PROGRAM_ID]),
+        programOwnedListV2('Source', [TPL_TOKEN_AUTH_RULES_PROGRAM_ID]),
       ]),
       'Transfer:Delegate': anyV2([
         allV2([
@@ -316,14 +316,14 @@ test('it can create a new rule set V2 with all rule types using a buffer', async
           additionalSignerV2(generateSigner(umi).publicKey),
           namespaceV2(),
         ]),
-        notV2(programOwnedV2('Destination', MPL_TOKEN_AUTH_RULES_PROGRAM_ID)),
+        notV2(programOwnedV2('Destination', TPL_TOKEN_AUTH_RULES_PROGRAM_ID)),
         passV2(),
         pubkeyTreeMatchV2('Source', 'Proof', getRandomRoot()),
       ]),
       'Transfer:Authority': anyV2([
         pubkeyListMatchV2('Destination', [generateSigner(umi).publicKey]),
-        pdaMatchV2('Destination', MPL_TOKEN_AUTH_RULES_PROGRAM_ID, 'Seed'),
-        programOwnedV2('Source', MPL_TOKEN_AUTH_RULES_PROGRAM_ID),
+        pdaMatchV2('Destination', TPL_TOKEN_AUTH_RULES_PROGRAM_ID, 'Seed'),
+        programOwnedV2('Source', TPL_TOKEN_AUTH_RULES_PROGRAM_ID),
         programOwnedTreeV2('Source', 'Proof', getRandomRoot()),
       ]),
     },

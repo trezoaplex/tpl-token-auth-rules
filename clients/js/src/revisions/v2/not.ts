@@ -1,4 +1,4 @@
-import { Serializer, struct } from '@metaplex-foundation/umi/serializers';
+import { Serializer, struct } from '@trezoaplex-foundation/umi/serializers';
 import type { RuleV1 } from '../v1';
 import { RuleV2, getRuleV2Serializer, isRuleV2 } from './rule';
 import { wrapSerializerInRuleHeaderV2 } from './ruleHeader';

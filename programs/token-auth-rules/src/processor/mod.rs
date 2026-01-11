@@ -8,7 +8,7 @@ mod validate;
 mod write_to_buffer;
 
 use borsh::BorshDeserialize;
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo, entrypoint::ProgramResult, msg, program_error::ProgramError,
     pubkey::Pubkey,
 };
@@ -25,7 +25,7 @@ pub use crate::utils::cmp_pubkeys;
 
 /// The generic processor struct.
 pub struct Processor;
-impl Processor {
+itpl Processor {
     /// The main entrypoint for the Rule Set program that matches on the instruction type and args
     pub fn process_instruction<'a>(
         program_id: &Pubkey,

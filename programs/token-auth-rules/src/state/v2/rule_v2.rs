@@ -1,5 +1,5 @@
 use bytemuck::{Pod, Zeroable};
-use solana_program::{account_info::AccountInfo, entrypoint::ProgramResult, pubkey::Pubkey};
+use trezoa_program::{account_info::AccountInfo, entrypoint::ProgramResult, pubkey::Pubkey};
 use std::collections::HashMap;
 
 use crate::{
@@ -38,7 +38,7 @@ pub struct RuleV2<'a> {
     pub constraint: Box<dyn Constraint<'a> + 'a>,
 }
 
-impl<'a> RuleV2<'a> {
+itpl<'a> RuleV2<'a> {
     /// Deserialize a constraint from a byte array.
     pub fn from_bytes(bytes: &'a [u8]) -> Result<Self, RuleSetError> {
         let (header, data) = bytes.split_at(HEADER_SECTION);
@@ -77,7 +77,7 @@ impl<'a> RuleV2<'a> {
     }
 }
 
-impl<'a> Assertable<'a> for RuleV2<'a> {
+itpl<'a> Assertable<'a> for RuleV2<'a> {
     fn validate(
         &self,
         accounts: &HashMap<Pubkey, &AccountInfo>,
@@ -102,7 +102,7 @@ impl<'a> Assertable<'a> for RuleV2<'a> {
     }
 }
 
-impl<'a> Constraint<'a> for RuleV2<'a> {
+itpl<'a> Constraint<'a> for RuleV2<'a> {
     fn constraint_type(&self) -> ConstraintType {
         self.constraint.constraint_type()
     }
@@ -110,13 +110,13 @@ impl<'a> Constraint<'a> for RuleV2<'a> {
     fn validate(
         &self,
         accounts: &std::collections::HashMap<
-            solana_program::pubkey::Pubkey,
-            &solana_program::account_info::AccountInfo,
+            trezoa_program::pubkey::Pubkey,
+            &trezoa_program::account_info::AccountInfo,
         >,
         payload: &crate::payload::Payload,
         update_rule_state: bool,
-        rule_set_state_pda: &Option<&solana_program::account_info::AccountInfo>,
-        rule_authority: &Option<&solana_program::account_info::AccountInfo>,
+        rule_set_state_pda: &Option<&trezoa_program::account_info::AccountInfo>,
+        rule_authority: &Option<&trezoa_program::account_info::AccountInfo>,
     ) -> RuleResult {
         self.constraint.validate(
             accounts,
@@ -136,7 +136,7 @@ pub struct Header {
     pub data: [u32; 2],
 }
 
-impl Header {
+itpl Header {
     /// Returns the type of the constraint.
     pub fn constraint_type(&self) -> ConstraintType {
         ConstraintType::try_from(self.data[0]).unwrap()
@@ -160,7 +160,7 @@ impl Header {
 mod tests {
     use super::RuleV2;
     use crate::state::v2::{Amount, Any, Operator, ProgramOwnedList, Str32};
-    use solana_program::pubkey::Pubkey;
+    use trezoa_program::pubkey::Pubkey;
 
     #[test]
     fn test_create_amount() {

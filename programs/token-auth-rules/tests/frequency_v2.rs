@@ -2,16 +2,16 @@
 
 pub mod utils;
 
-use mpl_token_auth_rules::{
+use tpl_token_auth_rules::{
     error::RuleSetError,
     instruction::{builders::ValidateBuilder, InstructionBuilder, ValidateArgs},
     payload::Payload,
     pda::find_rule_set_state_address,
     state::{Frequency, RuleSetV2},
 };
-use solana_program::program_error::ProgramError;
-use solana_program_test::{tokio, BanksClientError};
-use solana_sdk::{signature::Signer, signer::keypair::Keypair, transaction::TransactionError};
+use trezoa_program::program_error::ProgramError;
+use trezoa_program_test::{tokio, BanksClientError};
+use trezoa_sdk::{signature::Signer, signer::keypair::Keypair, transaction::TransactionError};
 use utils::{program_test, Operation};
 
 #[tokio::test]
@@ -114,7 +114,7 @@ async fn test_frequency_v2() {
     assert_custom_error!(err, RuleSetError::RuleAuthorityIsNotSigner);
 
     // --------------------------------
-    // Validate not implemented
+    // Validate not itplemented
     // (this will become pass later)
     // --------------------------------
     // Create a `validate` instruction.
@@ -142,5 +142,5 @@ async fn test_frequency_v2() {
         process_failing_validate_ix!(&mut context, validate_ix, vec![&rule_authority], None).await;
 
     // Check that error is what we expect.
-    assert_custom_error!(err, RuleSetError::NotImplemented);
+    assert_custom_error!(err, RuleSetError::NotItplemented);
 }

@@ -1,7 +1,7 @@
 use borsh::{BorshDeserialize, BorshSerialize};
 use shank::ShankAccount;
 
-use super::{Key, SolanaAccount};
+use super::{Key, TrezoaAccount};
 
 #[derive(BorshSerialize, BorshDeserialize, PartialEq, Eq, Debug, Clone, ShankAccount)]
 /// An account containing frequency state.
@@ -14,7 +14,7 @@ pub struct FrequencyAccount {
     pub period: i64,
 }
 
-impl FrequencyAccount {
+itpl FrequencyAccount {
     /// Create a new `FrequencyAccount`.
     pub fn new(last_update: i64, period: i64) -> Self {
         Self {
@@ -25,7 +25,7 @@ impl FrequencyAccount {
     }
 }
 
-impl SolanaAccount for FrequencyAccount {
+itpl TrezoaAccount for FrequencyAccount {
     fn key() -> Key {
         Key::Frequency
     }

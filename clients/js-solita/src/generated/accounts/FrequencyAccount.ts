@@ -5,9 +5,9 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as beet from '@metaplex-foundation/beet';
-import * as web3 from '@solana/web3.js';
-import * as beetSolana from '@metaplex-foundation/beet-solana';
+import * as beet from '@trezoaplex-foundation/beet';
+import * as web3 from '@trezoa/web3.js';
+import * as beetTrezoa from '@trezoaplex-foundation/beet-trezoa';
 import { Key, keyBeet } from '../types/Key';
 
 /**
@@ -27,7 +27,7 @@ export type FrequencyAccountArgs = {
  * @category Accounts
  * @category generated
  */
-export class FrequencyAccount implements FrequencyAccountArgs {
+export class FrequencyAccount itplements FrequencyAccountArgs {
   private constructor(
     readonly key: Key,
     readonly lastUpdate: beet.bignum,
@@ -79,7 +79,7 @@ export class FrequencyAccount implements FrequencyAccountArgs {
   static gpaBuilder(
     programId: web3.PublicKey = new web3.PublicKey('auth9SigNpDKz4sJJ1DfCTuZrZNSAgh9sFD3rboVmgg'),
   ) {
-    return beetSolana.GpaBuilder.fromStruct(programId, frequencyAccountBeet);
+    return beetTrezoa.GpaBuilder.fromStruct(programId, frequencyAccountBeet);
   }
 
   /**

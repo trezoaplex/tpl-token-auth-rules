@@ -1,4 +1,4 @@
-use solana_program::msg;
+use trezoa_program::msg;
 
 use crate::{
     error::RuleSetError,
@@ -9,7 +9,7 @@ use crate::{
 /// Constraint representing an operation that always succeeds.
 pub struct Pass;
 
-impl<'a> Pass {
+itpl<'a> Pass {
     /// Deserialize a constraint from a byte array.
     pub fn from_bytes(_bytes: &'a [u8]) -> Result<Self, RuleSetError> {
         Ok(Self {})
@@ -25,7 +25,7 @@ impl<'a> Pass {
     }
 }
 
-impl<'a> Constraint<'a> for Pass {
+itpl<'a> Constraint<'a> for Pass {
     fn constraint_type(&self) -> ConstraintType {
         ConstraintType::Pass
     }
@@ -33,13 +33,13 @@ impl<'a> Constraint<'a> for Pass {
     fn validate(
         &self,
         _accounts: &std::collections::HashMap<
-            solana_program::pubkey::Pubkey,
-            &solana_program::account_info::AccountInfo,
+            trezoa_program::pubkey::Pubkey,
+            &trezoa_program::account_info::AccountInfo,
         >,
         _payload: &crate::payload::Payload,
         _update_rule_state: bool,
-        _rule_set_state_pda: &Option<&solana_program::account_info::AccountInfo>,
-        _rule_authority: &Option<&solana_program::account_info::AccountInfo>,
+        _rule_set_state_pda: &Option<&trezoa_program::account_info::AccountInfo>,
+        _rule_authority: &Option<&trezoa_program::account_info::AccountInfo>,
     ) -> RuleResult {
         msg!("Validating Pass");
         RuleResult::Success(self.constraint_type().to_error())

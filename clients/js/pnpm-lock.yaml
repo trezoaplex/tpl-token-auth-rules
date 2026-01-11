@@ -9,16 +9,16 @@ devDependencies:
   '@ava/typescript':
     specifier: ^3.0.1
     version: 3.0.1
-  '@metaplex-foundation/mpl-token-metadata':
+  '@trezoaplex-foundation/tpl-token-metadata':
     specifier: 3.0.0-alpha.27
-    version: 3.0.0-alpha.27(@metaplex-foundation/umi@0.8.2)
-  '@metaplex-foundation/umi':
+    version: 3.0.0-alpha.27(@trezoaplex-foundation/umi@0.8.2)
+  '@trezoaplex-foundation/umi':
     specifier: ^0.8.2
     version: 0.8.2
-  '@metaplex-foundation/umi-bundle-tests':
+  '@trezoaplex-foundation/umi-bundle-tests':
     specifier: ^0.8.2
-    version: 0.8.2(@metaplex-foundation/umi@0.8.2)(@solana/web3.js@1.73.0)
-  '@solana/web3.js':
+    version: 0.8.2(@trezoaplex-foundation/umi@0.8.2)(@trezoa/web3.js@1.73.0)
+  '@trezoa/web3.js':
     specifier: ^1.73.0
     version: 1.73.0
   '@typescript-eslint/eslint-plugin':
@@ -114,7 +114,7 @@ packages:
       '@babel/helper-module-transforms': 7.22.9(@babel/core@7.22.11)
       '@babel/helpers': 7.22.11
       '@babel/parser': 7.22.14
-      '@babel/template': 7.22.5
+      '@babel/tetplate': 7.22.5
       '@babel/traverse': 7.22.11
       '@babel/types': 7.22.11
       convert-source-map: 1.9.0
@@ -215,7 +215,7 @@ packages:
     resolution: {integrity: sha512-wtHSq6jMRE3uF2otvfuD3DIvVhOsSNshQl0Qrd7qC9oQJzHvOL4qQXlQn2916+CXGywIjpGuIkoyZRRxHPiNQQ==}
     engines: {node: '>=6.9.0'}
     dependencies:
-      '@babel/template': 7.22.5
+      '@babel/tetplate': 7.22.5
       '@babel/types': 7.22.11
     dev: true
 
@@ -249,7 +249,7 @@ packages:
       '@babel/core': 7.22.11
       '@babel/helper-environment-visitor': 7.22.5
       '@babel/helper-module-imports': 7.22.5
-      '@babel/helper-simple-access': 7.22.5
+      '@babel/helper-sitple-access': 7.22.5
       '@babel/helper-split-export-declaration': 7.22.6
       '@babel/helper-validator-identifier': 7.22.5
     dev: true
@@ -290,7 +290,7 @@ packages:
       '@babel/helper-optimise-call-expression': 7.22.5
     dev: true
 
-  /@babel/helper-simple-access@7.22.5:
+  /@babel/helper-sitple-access@7.22.5:
     resolution: {integrity: sha512-n0H99E/K+Bika3++WNL17POvo4rKWZ7lZEp1Q+fStVbUi8nxPQEBOlTmCOxW/0JsS56SKKQ+ojAe2pHKJHN35w==}
     engines: {node: '>=6.9.0'}
     dependencies:
@@ -331,7 +331,7 @@ packages:
     engines: {node: '>=6.9.0'}
     dependencies:
       '@babel/helper-function-name': 7.22.5
-      '@babel/template': 7.22.5
+      '@babel/tetplate': 7.22.5
       '@babel/types': 7.22.11
     dev: true
 
@@ -339,7 +339,7 @@ packages:
     resolution: {integrity: sha512-vyOXC8PBWaGc5h7GMsNx68OH33cypkEDJCHvYVVgVbbxJDROYVtexSk0gK5iCF1xNjRIN2s8ai7hwkWDq5szWg==}
     engines: {node: '>=6.9.0'}
     dependencies:
-      '@babel/template': 7.22.5
+      '@babel/tetplate': 7.22.5
       '@babel/traverse': 7.22.11
       '@babel/types': 7.22.11
     transitivePeerDependencies:
@@ -687,7 +687,7 @@ packages:
     dependencies:
       '@babel/core': 7.22.11
       '@babel/helper-plugin-utils': 7.22.5
-      '@babel/template': 7.22.5
+      '@babel/tetplate': 7.22.5
     dev: true
 
   /@babel/plugin-transform-destructuring@7.22.10(@babel/core@7.22.11):
@@ -838,7 +838,7 @@ packages:
       '@babel/core': 7.22.11
       '@babel/helper-module-transforms': 7.22.9(@babel/core@7.22.11)
       '@babel/helper-plugin-utils': 7.22.5
-      '@babel/helper-simple-access': 7.22.5
+      '@babel/helper-sitple-access': 7.22.5
     dev: true
 
   /@babel/plugin-transform-modules-systemjs@7.22.11(@babel/core@7.22.11):
@@ -1052,7 +1052,7 @@ packages:
       '@babel/helper-plugin-utils': 7.22.5
     dev: true
 
-  /@babel/plugin-transform-template-literals@7.22.5(@babel/core@7.22.11):
+  /@babel/plugin-transform-tetplate-literals@7.22.5(@babel/core@7.22.11):
     resolution: {integrity: sha512-5ciOehRNf+EyUeewo8NkbQiUs4d6ZxiHo6BcBcnFlgiJfu16q0bQUw9Jvo0b0gBKFG1SMhDSjeKXSYuJLeFSMA==}
     engines: {node: '>=6.9.0'}
     peerDependencies:
@@ -1202,7 +1202,7 @@ packages:
       '@babel/plugin-transform-shorthand-properties': 7.22.5(@babel/core@7.22.11)
       '@babel/plugin-transform-spread': 7.22.5(@babel/core@7.22.11)
       '@babel/plugin-transform-sticky-regex': 7.22.5(@babel/core@7.22.11)
-      '@babel/plugin-transform-template-literals': 7.22.5(@babel/core@7.22.11)
+      '@babel/plugin-transform-tetplate-literals': 7.22.5(@babel/core@7.22.11)
       '@babel/plugin-transform-typeof-symbol': 7.22.5(@babel/core@7.22.11)
       '@babel/plugin-transform-unicode-escapes': 7.22.10(@babel/core@7.22.11)
       '@babel/plugin-transform-unicode-property-regex': 7.22.5(@babel/core@7.22.11)
@@ -1261,7 +1261,7 @@ packages:
       regenerator-runtime: 0.14.0
     dev: true
 
-  /@babel/template@7.22.5:
+  /@babel/tetplate@7.22.5:
     resolution: {integrity: sha512-X7yV7eiwAxdj9k94NEylvbVHLiVG1nvzCV2EAowhxLTwODV1jl9UzZ48leOC0sH7OnuHrIkllaBgneUykIcZaw==}
     engines: {node: '>=6.9.0'}
     dependencies:
@@ -2017,164 +2017,164 @@ packages:
       - supports-color
     dev: true
 
-  /@metaplex-foundation/mpl-token-metadata@3.0.0-alpha.27(@metaplex-foundation/umi@0.8.2):
+  /@trezoaplex-foundation/tpl-token-metadata@3.0.0-alpha.27(@trezoaplex-foundation/umi@0.8.2):
     resolution: {integrity: sha512-MSERz5HB2XZ/K+FOMh0tPeqcZZEpGVzdy7e+Cy3MHg7x52JtbGBDtWIoxBJn1OBZayCBfX9gytEoqrXe2YRGqQ==}
     peerDependencies:
-      '@metaplex-foundation/umi': ^0.8.2
+      '@trezoaplex-foundation/umi': ^0.8.2
     dependencies:
-      '@metaplex-foundation/mpl-toolbox': 0.9.0(@metaplex-foundation/umi@0.8.2)
-      '@metaplex-foundation/umi': 0.8.2
+      '@trezoaplex-foundation/tpl-toolbox': 0.9.0(@trezoaplex-foundation/umi@0.8.2)
+      '@trezoaplex-foundation/umi': 0.8.2
     dev: true
 
-  /@metaplex-foundation/mpl-toolbox@0.9.0(@metaplex-foundation/umi@0.8.2):
+  /@trezoaplex-foundation/tpl-toolbox@0.9.0(@trezoaplex-foundation/umi@0.8.2):
     resolution: {integrity: sha512-FnzwA3rKLcwm/6DztDGSVfmabVMJDsEWOOpUMKtQG7iXNwtA1z5wICIzD13+P/uaEJX5tCSC4kHstJ7rDW5/7Q==}
     peerDependencies:
-      '@metaplex-foundation/umi': ^0.8.2
+      '@trezoaplex-foundation/umi': ^0.8.2
     dependencies:
-      '@metaplex-foundation/umi': 0.8.2
+      '@trezoaplex-foundation/umi': 0.8.2
     dev: true
 
-  /@metaplex-foundation/umi-bundle-tests@0.8.2(@metaplex-foundation/umi@0.8.2)(@solana/web3.js@1.73.0):
+  /@trezoaplex-foundation/umi-bundle-tests@0.8.2(@trezoaplex-foundation/umi@0.8.2)(@trezoa/web3.js@1.73.0):
     resolution: {integrity: sha512-FO8rXJw3ZBKE8YHW+4zOodJmB+Lh50kCMtAA+DfZ9x6JKKMtk1kbmz2186Gclrx3/bl7Ep5FwokSAmoBiOys0A==}
     peerDependencies:
-      '@metaplex-foundation/umi': ^0.8.2
-      '@solana/web3.js': ^1.72.0
+      '@trezoaplex-foundation/umi': ^0.8.2
+      '@trezoa/web3.js': ^1.72.0
     dependencies:
-      '@metaplex-foundation/umi': 0.8.2
-      '@metaplex-foundation/umi-eddsa-web3js': 0.8.9(@metaplex-foundation/umi@0.8.2)(@solana/web3.js@1.73.0)
-      '@metaplex-foundation/umi-http-fetch': 0.8.9(@metaplex-foundation/umi@0.8.2)
-      '@metaplex-foundation/umi-program-repository': 0.8.9(@metaplex-foundation/umi@0.8.2)
-      '@metaplex-foundation/umi-rpc-web3js': 0.8.9(@metaplex-foundation/umi@0.8.2)(@solana/web3.js@1.73.0)
-      '@metaplex-foundation/umi-serializer-data-view': 0.8.9(@metaplex-foundation/umi@0.8.2)
-      '@metaplex-foundation/umi-storage-mock': 0.8.9(@metaplex-foundation/umi@0.8.2)
-      '@metaplex-foundation/umi-transaction-factory-web3js': 0.8.9(@metaplex-foundation/umi@0.8.2)(@solana/web3.js@1.73.0)
-      '@solana/web3.js': 1.73.0
+      '@trezoaplex-foundation/umi': 0.8.2
+      '@trezoaplex-foundation/umi-eddsa-web3js': 0.8.9(@trezoaplex-foundation/umi@0.8.2)(@trezoa/web3.js@1.73.0)
+      '@trezoaplex-foundation/umi-http-fetch': 0.8.9(@trezoaplex-foundation/umi@0.8.2)
+      '@trezoaplex-foundation/umi-program-repository': 0.8.9(@trezoaplex-foundation/umi@0.8.2)
+      '@trezoaplex-foundation/umi-rpc-web3js': 0.8.9(@trezoaplex-foundation/umi@0.8.2)(@trezoa/web3.js@1.73.0)
+      '@trezoaplex-foundation/umi-serializer-data-view': 0.8.9(@trezoaplex-foundation/umi@0.8.2)
+      '@trezoaplex-foundation/umi-storage-mock': 0.8.9(@trezoaplex-foundation/umi@0.8.2)
+      '@trezoaplex-foundation/umi-transaction-factory-web3js': 0.8.9(@trezoaplex-foundation/umi@0.8.2)(@trezoa/web3.js@1.73.0)
+      '@trezoa/web3.js': 1.73.0
     transitivePeerDependencies:
       - encoding
     dev: true
 
-  /@metaplex-foundation/umi-eddsa-web3js@0.8.9(@metaplex-foundation/umi@0.8.2)(@solana/web3.js@1.73.0):
+  /@trezoaplex-foundation/umi-eddsa-web3js@0.8.9(@trezoaplex-foundation/umi@0.8.2)(@trezoa/web3.js@1.73.0):
     resolution: {integrity: sha512-ltaQ5eH73NHOAZ+Qtt5+H+pFbahSSEEzs34tV2trtyr6zrYrawOuHqxvLkiduhdVFe8A05EqQGwFUA6qrx6z9g==}
     peerDependencies:
-      '@metaplex-foundation/umi': ^0.8.9
-      '@solana/web3.js': ^1.72.0
+      '@trezoaplex-foundation/umi': ^0.8.9
+      '@trezoa/web3.js': ^1.72.0
     dependencies:
-      '@metaplex-foundation/umi': 0.8.2
-      '@metaplex-foundation/umi-web3js-adapters': 0.8.9(@metaplex-foundation/umi@0.8.2)(@solana/web3.js@1.73.0)
+      '@trezoaplex-foundation/umi': 0.8.2
+      '@trezoaplex-foundation/umi-web3js-adapters': 0.8.9(@trezoaplex-foundation/umi@0.8.2)(@trezoa/web3.js@1.73.0)
       '@noble/curves': 1.2.0
-      '@solana/web3.js': 1.73.0
+      '@trezoa/web3.js': 1.73.0
     dev: true
 
-  /@metaplex-foundation/umi-http-fetch@0.8.9(@metaplex-foundation/umi@0.8.2):
+  /@trezoaplex-foundation/umi-http-fetch@0.8.9(@trezoaplex-foundation/umi@0.8.2):
     resolution: {integrity: sha512-gbnW0HrSyt3UlA50TSF2taQTK9/mHUtptd87GZsfmGiEZpnI/LlyZVgfBz7eW8+liwBGN7QarYM3uElyrKlERA==}
     peerDependencies:
-      '@metaplex-foundation/umi': ^0.8.9
+      '@trezoaplex-foundation/umi': ^0.8.9
     dependencies:
-      '@metaplex-foundation/umi': 0.8.2
+      '@trezoaplex-foundation/umi': 0.8.2
       node-fetch: 2.7.0
     transitivePeerDependencies:
       - encoding
     dev: true
 
-  /@metaplex-foundation/umi-options@0.8.9:
+  /@trezoaplex-foundation/umi-options@0.8.9:
     resolution: {integrity: sha512-jSQ61sZMPSAk/TXn8v8fPqtz3x8d0/blVZXLLbpVbo2/T5XobiI6/MfmlUosAjAUaQl6bHRF8aIIqZEFkJiy4A==}
     dev: true
 
-  /@metaplex-foundation/umi-program-repository@0.8.9(@metaplex-foundation/umi@0.8.2):
+  /@trezoaplex-foundation/umi-program-repository@0.8.9(@trezoaplex-foundation/umi@0.8.2):
     resolution: {integrity: sha512-Q6uNH+zTDiXwsL8l/fhNnCyd9ztblDxCkM8hhPbngHqDhxpedvopWEIopHzmkomngle+biXlPJfb+eQrGygklQ==}
     peerDependencies:
-      '@metaplex-foundation/umi': ^0.8.9
+      '@trezoaplex-foundation/umi': ^0.8.9
     dependencies:
-      '@metaplex-foundation/umi': 0.8.2
+      '@trezoaplex-foundation/umi': 0.8.2
     dev: true
 
-  /@metaplex-foundation/umi-public-keys@0.8.9:
+  /@trezoaplex-foundation/umi-public-keys@0.8.9:
     resolution: {integrity: sha512-CxMzN7dgVGOq9OcNCJe2casKUpJ3RmTVoOvDFyeoTQuK+vkZ1YSSahbqC1iGuHEtKTLSjtWjKvUU6O7zWFTw3Q==}
     dependencies:
-      '@metaplex-foundation/umi-serializers-encodings': 0.8.9
+      '@trezoaplex-foundation/umi-serializers-encodings': 0.8.9
     dev: true
 
-  /@metaplex-foundation/umi-rpc-web3js@0.8.9(@metaplex-foundation/umi@0.8.2)(@solana/web3.js@1.73.0):
+  /@trezoaplex-foundation/umi-rpc-web3js@0.8.9(@trezoaplex-foundation/umi@0.8.2)(@trezoa/web3.js@1.73.0):
     resolution: {integrity: sha512-usG4ty361K8toxL8FcDVeBoQNpSolQwYvHSwsFlMGvfCvi90GVJQwZM/7QXnkr2LJ08Nu6aQiNqX1j+pmCmetw==}
     peerDependencies:
-      '@metaplex-foundation/umi': ^0.8.9
-      '@solana/web3.js': ^1.72.0
+      '@trezoaplex-foundation/umi': ^0.8.9
+      '@trezoa/web3.js': ^1.72.0
     dependencies:
-      '@metaplex-foundation/umi': 0.8.2
-      '@metaplex-foundation/umi-web3js-adapters': 0.8.9(@metaplex-foundation/umi@0.8.2)(@solana/web3.js@1.73.0)
-      '@solana/web3.js': 1.73.0
+      '@trezoaplex-foundation/umi': 0.8.2
+      '@trezoaplex-foundation/umi-web3js-adapters': 0.8.9(@trezoaplex-foundation/umi@0.8.2)(@trezoa/web3.js@1.73.0)
+      '@trezoa/web3.js': 1.73.0
     dev: true
 
-  /@metaplex-foundation/umi-serializer-data-view@0.8.9(@metaplex-foundation/umi@0.8.2):
+  /@trezoaplex-foundation/umi-serializer-data-view@0.8.9(@trezoaplex-foundation/umi@0.8.2):
     resolution: {integrity: sha512-LRTxq/DjV6dCLBQ9k+rDBOhT/xk2I7tCoVGf/6MQRi1Ps7QTy6oN7BQmR6Cj12YxfSWDm2E1KVHkfSbb1qZOXQ==}
     peerDependencies:
-      '@metaplex-foundation/umi': ^0.8.9
+      '@trezoaplex-foundation/umi': ^0.8.9
     dependencies:
-      '@metaplex-foundation/umi': 0.8.2
+      '@trezoaplex-foundation/umi': 0.8.2
     dev: true
 
-  /@metaplex-foundation/umi-serializers-core@0.8.9:
+  /@trezoaplex-foundation/umi-serializers-core@0.8.9:
     resolution: {integrity: sha512-WT82tkiYJ0Qmscp7uTj1Hz6aWQPETwaKLAENAUN5DeWghkuBKtuxyBKVvEOuoXerJSdhiAk0e8DWA4cxcTTQ/w==}
     dev: true
 
-  /@metaplex-foundation/umi-serializers-encodings@0.8.9:
+  /@trezoaplex-foundation/umi-serializers-encodings@0.8.9:
     resolution: {integrity: sha512-N3VWLDTJ0bzzMKcJDL08U3FaqRmwlN79FyE4BHj6bbAaJ9LEHjDQ9RJijZyWqTm0jE7I750fU7Ow5EZL38Xi6Q==}
     dependencies:
-      '@metaplex-foundation/umi-serializers-core': 0.8.9
+      '@trezoaplex-foundation/umi-serializers-core': 0.8.9
     dev: true
 
-  /@metaplex-foundation/umi-serializers-numbers@0.8.9:
+  /@trezoaplex-foundation/umi-serializers-numbers@0.8.9:
     resolution: {integrity: sha512-NtBf1fnVNQJHFQjLFzRu2i9GGnigb9hOm/Gfrk628d0q0tRJB7BOM3bs5C61VAs7kJs4yd+pDNVAERJkknQ7Lg==}
     dependencies:
-      '@metaplex-foundation/umi-serializers-core': 0.8.9
+      '@trezoaplex-foundation/umi-serializers-core': 0.8.9
     dev: true
 
-  /@metaplex-foundation/umi-serializers@0.8.9:
+  /@trezoaplex-foundation/umi-serializers@0.8.9:
     resolution: {integrity: sha512-Sve8Etm3zqvLSUfza+MYRkjTnCpiaAFT7VWdqeHzA3n58P0AfT3p74RrZwVt/UFkxI+ln8BslwBDJmwzcPkuHw==}
     dependencies:
-      '@metaplex-foundation/umi-options': 0.8.9
-      '@metaplex-foundation/umi-public-keys': 0.8.9
-      '@metaplex-foundation/umi-serializers-core': 0.8.9
-      '@metaplex-foundation/umi-serializers-encodings': 0.8.9
-      '@metaplex-foundation/umi-serializers-numbers': 0.8.9
+      '@trezoaplex-foundation/umi-options': 0.8.9
+      '@trezoaplex-foundation/umi-public-keys': 0.8.9
+      '@trezoaplex-foundation/umi-serializers-core': 0.8.9
+      '@trezoaplex-foundation/umi-serializers-encodings': 0.8.9
+      '@trezoaplex-foundation/umi-serializers-numbers': 0.8.9
     dev: true
 
-  /@metaplex-foundation/umi-storage-mock@0.8.9(@metaplex-foundation/umi@0.8.2):
+  /@trezoaplex-foundation/umi-storage-mock@0.8.9(@trezoaplex-foundation/umi@0.8.2):
     resolution: {integrity: sha512-JZvpHjLe73cfXg59fGw+ufk9qO0LnLGJf5cvcHIn8MujCi+AlZZQUjG/pfH0pGu9/qOHrpFlah3v56ds5PjsfQ==}
     peerDependencies:
-      '@metaplex-foundation/umi': ^0.8.9
+      '@trezoaplex-foundation/umi': ^0.8.9
     dependencies:
-      '@metaplex-foundation/umi': 0.8.2
+      '@trezoaplex-foundation/umi': 0.8.2
     dev: true
 
-  /@metaplex-foundation/umi-transaction-factory-web3js@0.8.9(@metaplex-foundation/umi@0.8.2)(@solana/web3.js@1.73.0):
+  /@trezoaplex-foundation/umi-transaction-factory-web3js@0.8.9(@trezoaplex-foundation/umi@0.8.2)(@trezoa/web3.js@1.73.0):
     resolution: {integrity: sha512-zhO598jmDzaNUJvxapkC5+RfL+eU6RvkIvM4wsc2sfUSE15ekO8Psq/vlzWQXub4ks5TiaBwjSz700+eSlAR1Q==}
     peerDependencies:
-      '@metaplex-foundation/umi': ^0.8.9
-      '@solana/web3.js': ^1.72.0
+      '@trezoaplex-foundation/umi': ^0.8.9
+      '@trezoa/web3.js': ^1.72.0
     dependencies:
-      '@metaplex-foundation/umi': 0.8.2
-      '@metaplex-foundation/umi-web3js-adapters': 0.8.9(@metaplex-foundation/umi@0.8.2)(@solana/web3.js@1.73.0)
-      '@solana/web3.js': 1.73.0
+      '@trezoaplex-foundation/umi': 0.8.2
+      '@trezoaplex-foundation/umi-web3js-adapters': 0.8.9(@trezoaplex-foundation/umi@0.8.2)(@trezoa/web3.js@1.73.0)
+      '@trezoa/web3.js': 1.73.0
     dev: true
 
-  /@metaplex-foundation/umi-web3js-adapters@0.8.9(@metaplex-foundation/umi@0.8.2)(@solana/web3.js@1.73.0):
+  /@trezoaplex-foundation/umi-web3js-adapters@0.8.9(@trezoaplex-foundation/umi@0.8.2)(@trezoa/web3.js@1.73.0):
     resolution: {integrity: sha512-WKdWUEiDnoWKKEETy6DjLWyHlMwKi5OPJ6eeApeui6ITkTTAs3z3BAf3NYDYywmN/DgeXPIbJkwwkwfvcHg3xw==}
     peerDependencies:
-      '@metaplex-foundation/umi': ^0.8.9
-      '@solana/web3.js': ^1.72.0
+      '@trezoaplex-foundation/umi': ^0.8.9
+      '@trezoa/web3.js': ^1.72.0
     dependencies:
-      '@metaplex-foundation/umi': 0.8.2
-      '@solana/web3.js': 1.73.0
+      '@trezoaplex-foundation/umi': 0.8.2
+      '@trezoa/web3.js': 1.73.0
       buffer: 6.0.3
     dev: true
 
-  /@metaplex-foundation/umi@0.8.2:
+  /@trezoaplex-foundation/umi@0.8.2:
     resolution: {integrity: sha512-HfMcV9nILwavrS+Rv7FO5k7eRp4NMDxKAcx3ebeRF4fOvZ1rx5B/IthpN1G1frWkdqOOke1uWH112imEJHpqmQ==}
     dependencies:
-      '@metaplex-foundation/umi-options': 0.8.9
-      '@metaplex-foundation/umi-public-keys': 0.8.9
-      '@metaplex-foundation/umi-serializers': 0.8.9
+      '@trezoaplex-foundation/umi-options': 0.8.9
+      '@trezoaplex-foundation/umi-public-keys': 0.8.9
+      '@trezoaplex-foundation/umi-serializers': 0.8.9
     dev: true
 
   /@msgpack/msgpack@2.8.0:
@@ -2351,14 +2351,14 @@ packages:
     engines: {node: '>=10'}
     dev: true
 
-  /@solana/buffer-layout@4.0.1:
+  /@trezoa/buffer-layout@4.0.1:
     resolution: {integrity: sha512-E1ImOIAD1tBZFRdjeM4/pzTiTApC0AOBGwyAMS4fwIodCWArzJ3DWdoh8cKxeFM2fElkxBh2Aqts1BPC373rHA==}
     engines: {node: '>=5.10'}
     dependencies:
       buffer: 6.0.3
     dev: true
 
-  /@solana/web3.js@1.73.0:
+  /@trezoa/web3.js@1.73.0:
     resolution: {integrity: sha512-YrgX3Py7ylh8NYkbanoINUPCj//bWUjYZ5/WPy9nQ9SK3Cl7QWCR+NmbDjmC/fTspZGR+VO9LTQslM++jr5PRw==}
     engines: {node: '>=12.20.0'}
     dependencies:
@@ -2366,7 +2366,7 @@ packages:
       '@noble/ed25519': 1.7.3
       '@noble/hashes': 1.3.2
       '@noble/secp256k1': 1.7.1
-      '@solana/buffer-layout': 4.0.1
+      '@trezoa/buffer-layout': 4.0.1
       agentkeepalive: 4.5.0
       bigint-buffer: 1.1.5
       bn.js: 5.2.1
@@ -7583,7 +7583,7 @@ packages:
     dev: true
 
   /require-from-string@2.0.2:
-    resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
+    resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbtplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
     engines: {node: '>=0.10.0'}
     dev: true
 

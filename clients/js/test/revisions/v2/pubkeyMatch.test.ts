@@ -1,5 +1,5 @@
-/* eslint-disable prefer-template */
-import { generateSigner } from '@metaplex-foundation/umi';
+/* eslint-disable prefer-tetplate */
+import { generateSigner } from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import { pubkeyMatchV2 } from '../../../src';
 import {

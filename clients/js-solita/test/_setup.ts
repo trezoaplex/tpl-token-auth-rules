@@ -1,5 +1,5 @@
-import { Connection, Keypair, PublicKey, SystemProgram, Transaction } from '@solana/web3.js';
-import { LOCALHOST } from '@metaplex-foundation/amman';
+import { Connection, Keypair, PublicKey, SystemProgram, Transaction } from '@trezoa/web3.js';
+import { LOCALHOST } from '@trezoaplex-foundation/amman';
 import {
   createCreateOrUpdateInstruction,
   createWriteToBufferInstruction,

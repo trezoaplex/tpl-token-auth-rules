@@ -1,4 +1,4 @@
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo, entrypoint::ProgramResult, msg, program_memory::sol_memcpy,
     pubkey::Pubkey,
 };
@@ -10,7 +10,7 @@ use crate::{
     utils::{assert_derivation, create_or_allocate_account_raw, resize_or_reallocate_account_raw},
 };
 
-// Function to match on `WriteToBuffer` version and call correct implementation.
+// Function to match on `WriteToBuffer` version and call correct itplementation.
 pub(crate) fn write_to_buffer<'a>(
     program_id: &Pubkey,
     accounts: &'a [AccountInfo<'a>],
@@ -23,7 +23,7 @@ pub(crate) fn write_to_buffer<'a>(
     }
 }
 
-/// V1 implementation of the `write_to_buffer` instruction.
+/// V1 itplementation of the `write_to_buffer` instruction.
 fn write_to_buffer_v1(
     program_id: &Pubkey,
     ctx: Context<WriteToBuffer>,

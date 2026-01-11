@@ -5,7 +5,7 @@ import {
   none,
   transactionBuilder,
   transactionBuilderGroup,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   createOrUpdateV1,
   findRuleSetBufferPda,

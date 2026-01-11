@@ -2,7 +2,7 @@
 
 pub mod utils;
 
-use mpl_token_auth_rules::{
+use tpl_token_auth_rules::{
     error::RuleSetError,
     instruction::{builders::ValidateBuilder, InstructionBuilder, ValidateArgs},
     payload::{Payload, PayloadType},
@@ -10,9 +10,9 @@ use mpl_token_auth_rules::{
 };
 use rmp_serde::Serializer;
 use serde::Serialize;
-use solana_program::{instruction::InstructionError, pubkey, pubkey::Pubkey};
-use solana_program_test::{tokio, ProgramTestContext};
-use solana_sdk::{
+use trezoa_program::{instruction::InstructionError, pubkey, pubkey::Pubkey};
+use trezoa_program_test::{tokio, ProgramTestContext};
+use trezoa_sdk::{
     instruction::AccountMeta,
     signature::Signer,
     signer::keypair::Keypair,
@@ -25,7 +25,7 @@ use utils::{
 };
 
 const ADDITIONAL_COMPUTE: u32 = 400_000;
-const RULE_SET_NAME: &str = "Metaplex Royalty RuleSet Dev";
+const RULE_SET_NAME: &str = "Trezoaplex Royalty RuleSet Dev";
 
 // --------------------------------
 // Define Program Allow List
@@ -344,7 +344,7 @@ async fn create_royalty_rule_set(context: &mut ProgramTestContext) -> Pubkey {
     .await
 }
 
-async fn create_incomplete_royalty_rule_set(
+async fn create_incotplete_royalty_rule_set(
     context: &mut ProgramTestContext,
     missing_op: String,
 ) -> Pubkey {
@@ -374,7 +374,7 @@ async fn create_rule_set() {
 }
 
 #[tokio::test]
-async fn wallet_to_wallet_unimplemented() {
+async fn wallet_to_wallet_unitplemented() {
     let mut context = program_test().start_with_context().await;
     let rule_set_addr = create_royalty_rule_set(&mut context).await;
 
@@ -424,12 +424,12 @@ async fn wallet_to_wallet_unimplemented() {
         process_failing_validate_ix!(&mut context, validate_ix, vec![], Some(ADDITIONAL_COMPUTE))
             .await;
 
-    // Check that error is what we expect.  The `IsWallet` rule currently returns `NotImplemented`.
+    // Check that error is what we expect.  The `IsWallet` rule currently returns `NotItplemented`.
     match err {
-        solana_program_test::BanksClientError::TransactionError(
+        trezoa_program_test::BanksClientError::TransactionError(
             TransactionError::InstructionError(_, InstructionError::Custom(error)),
         ) => {
-            assert_eq!(error, RuleSetError::NotImplemented as u32);
+            assert_eq!(error, RuleSetError::NotItplemented as u32);
         }
         _ => panic!("Unexpected error: {:?}", err),
     }
@@ -446,7 +446,7 @@ async fn wallet_to_prog_owned() {
     // Source key is a wallet.
     let source = Keypair::new();
 
-    // Our destination key is going to be an account owned by the mpl-token-auth-rules program.
+    // Our destination key is going to be an account owned by the tpl-token-auth-rules program.
     // Any one will do so for convenience we just use the RuleSet.
 
     // Get on-chain account.
@@ -461,7 +461,7 @@ async fn wallet_to_prog_owned() {
     assert!(on_chain_account.data.iter().any(|&x| x != 0));
 
     // Verify account ownership.
-    assert_eq!(mpl_token_auth_rules::ID, on_chain_account.owner);
+    assert_eq!(tpl_token_auth_rules::ID, on_chain_account.owner);
 
     let payload = Payload::from([
         (PayloadKey::Amount.to_string(), PayloadType::Number(1)),
@@ -509,7 +509,7 @@ async fn wallet_to_prog_owned() {
 async fn wallet_to_prog_owned_missing_namespace() {
     let mut context = program_test().start_with_context().await;
     let rule_set_addr =
-        create_incomplete_royalty_rule_set(&mut context, "Transfer:Owner".to_string()).await;
+        create_incotplete_royalty_rule_set(&mut context, "Transfer:Owner".to_string()).await;
 
     // Create a Keypair to simulate a token mint address.
     let mint = Keypair::new();
@@ -517,7 +517,7 @@ async fn wallet_to_prog_owned_missing_namespace() {
     // Source key is a wallet.
     let source = Keypair::new();
 
-    // Our destination key is going to be an account owned by the mpl-token-auth-rules program.
+    // Our destination key is going to be an account owned by the tpl-token-auth-rules program.
     // Any one will do so for convenience we just use the RuleSet.
 
     // Get on-chain account.
@@ -532,7 +532,7 @@ async fn wallet_to_prog_owned_missing_namespace() {
     assert!(on_chain_account.data.iter().any(|&x| x != 0));
 
     // Verify account ownership.
-    assert_eq!(mpl_token_auth_rules::ID, on_chain_account.owner);
+    assert_eq!(tpl_token_auth_rules::ID, on_chain_account.owner);
 
     let payload = Payload::from([
         (PayloadKey::Amount.to_string(), PayloadType::Number(1)),
@@ -579,7 +579,7 @@ async fn wallet_to_prog_owned_missing_namespace() {
 
     // Check that error is what we expect.  Program owner was not on the allow list.
     match err {
-        solana_program_test::BanksClientError::TransactionError(
+        trezoa_program_test::BanksClientError::TransactionError(
             TransactionError::InstructionError(_, InstructionError::Custom(error)),
         ) => {
             assert_eq!(error, RuleSetError::OperationNotFound as u32);
@@ -592,7 +592,7 @@ async fn wallet_to_prog_owned_missing_namespace() {
 async fn wallet_to_prog_owned_no_default() {
     let mut context = program_test().start_with_context().await;
     let rule_set_addr =
-        create_incomplete_royalty_rule_set(&mut context, "Transfer".to_string()).await;
+        create_incotplete_royalty_rule_set(&mut context, "Transfer".to_string()).await;
 
     // Create a Keypair to simulate a token mint address.
     let mint = Keypair::new();
@@ -600,7 +600,7 @@ async fn wallet_to_prog_owned_no_default() {
     // Source key is a wallet.
     let source = Keypair::new();
 
-    // Our destination key is going to be an account owned by the mpl-token-auth-rules program.
+    // Our destination key is going to be an account owned by the tpl-token-auth-rules program.
     // Any one will do so for convenience we just use the RuleSet.
 
     // Get on-chain account.
@@ -615,7 +615,7 @@ async fn wallet_to_prog_owned_no_default() {
     assert!(on_chain_account.data.iter().any(|&x| x != 0));
 
     // Verify account ownership.
-    assert_eq!(mpl_token_auth_rules::ID, on_chain_account.owner);
+    assert_eq!(tpl_token_auth_rules::ID, on_chain_account.owner);
 
     let payload = Payload::from([
         (PayloadKey::Amount.to_string(), PayloadType::Number(1)),
@@ -662,7 +662,7 @@ async fn wallet_to_prog_owned_no_default() {
 
     // Check that error is what we expect.  Program owner was not on the allow list.
     match err {
-        solana_program_test::BanksClientError::TransactionError(
+        trezoa_program_test::BanksClientError::TransactionError(
             TransactionError::InstructionError(_, InstructionError::Custom(error)),
         ) => {
             assert_eq!(error, RuleSetError::OperationNotFound as u32);
@@ -679,7 +679,7 @@ async fn prog_owned_to_prog_owned() {
     // Create a Keypair to simulate a token mint address.
     let mint = Keypair::new();
 
-    // Our source and destination keys are going to be accounts owned by the mpl-token-auth-rules
+    // Our source and destination keys are going to be accounts owned by the tpl-token-auth-rules
     // program.  Any one will do so for convenience we just use two `RuleSets`.
 
     // Get first on-chain account.
@@ -694,7 +694,7 @@ async fn prog_owned_to_prog_owned() {
     assert!(first_on_chain_account.data.iter().any(|&x| x != 0));
 
     // Verify account ownership.
-    assert_eq!(mpl_token_auth_rules::ID, first_on_chain_account.owner);
+    assert_eq!(tpl_token_auth_rules::ID, first_on_chain_account.owner);
 
     // Create destination `RuleSet`.
     let second_rule_set = RuleSetV1::new("second_rule_set".to_string(), context.payer.pubkey());
@@ -715,7 +715,7 @@ async fn prog_owned_to_prog_owned() {
     assert!(second_on_chain_account.data.iter().any(|&x| x != 0));
 
     // Verify account ownership.
-    assert_eq!(mpl_token_auth_rules::ID, second_on_chain_account.owner);
+    assert_eq!(tpl_token_auth_rules::ID, second_on_chain_account.owner);
 
     // Store the payload of data to validate against the rule definition.
     let payload = Payload::from([
@@ -768,7 +768,7 @@ async fn prog_owned_to_wallet() {
     // Create a Keypair to simulate a token mint address.
     let mint = Keypair::new();
 
-    // Our source key is going to be an account owned by the mpl-token-auth-rules program.  Any one
+    // Our source key is going to be an account owned by the tpl-token-auth-rules program.  Any one
     // will do so for convenience we just use the `RuleSet`.
 
     // Get on-chain account.
@@ -783,7 +783,7 @@ async fn prog_owned_to_wallet() {
     assert!(on_chain_account.data.iter().any(|&x| x != 0));
 
     // Verify account ownership.
-    assert_eq!(mpl_token_auth_rules::ID, on_chain_account.owner);
+    assert_eq!(tpl_token_auth_rules::ID, on_chain_account.owner);
 
     // Destination key is a wallet.
     let dest = Keypair::new();
@@ -838,7 +838,7 @@ async fn wrong_amount_fails() {
     // Create a Keypair to simulate a token mint address.
     let mint = Keypair::new();
 
-    // Our source key is going to be an account owned by the mpl-token-auth-rules program.  Any one
+    // Our source key is going to be an account owned by the tpl-token-auth-rules program.  Any one
     // will do so for convenience we just use the `RuleSet`.
 
     // Get on-chain account.
@@ -853,7 +853,7 @@ async fn wrong_amount_fails() {
     assert!(on_chain_account.data.iter().any(|&x| x != 0));
 
     // Verify account ownership.
-    assert_eq!(mpl_token_auth_rules::ID, on_chain_account.owner);
+    assert_eq!(tpl_token_auth_rules::ID, on_chain_account.owner);
 
     // Destination key is a wallet.
     let dest = Keypair::new();
@@ -905,7 +905,7 @@ async fn wrong_amount_fails() {
     // Check that error is what we expect.  Amount was greater than that allowed in the rule so it
     // failed.
     match err {
-        solana_program_test::BanksClientError::TransactionError(
+        trezoa_program_test::BanksClientError::TransactionError(
             TransactionError::InstructionError(_, InstructionError::Custom(error)),
         ) => {
             assert_eq!(error, RuleSetError::AmountCheckFailed as u32);
@@ -954,7 +954,7 @@ async fn prog_owner_not_on_list_fails() {
     assert!(on_chain_account.data.iter().any(|&x| x != 0));
 
     // Verify account ownership.
-    assert_eq!(spl_token::ID, on_chain_account.owner);
+    assert_eq!(tpl_token::ID, on_chain_account.owner);
 
     // Store the payload of data to validate against the rule definition.
     let payload = Payload::from([
@@ -1002,7 +1002,7 @@ async fn prog_owner_not_on_list_fails() {
 
     // Check that error is what we expect.  Program owner was not on the allow list.
     match err {
-        solana_program_test::BanksClientError::TransactionError(
+        trezoa_program_test::BanksClientError::TransactionError(
             TransactionError::InstructionError(_, InstructionError::Custom(error)),
         ) => {
             assert_eq!(error, RuleSetError::ProgramOwnedListCheckFailed as u32);
@@ -1022,7 +1022,7 @@ async fn prog_owned_but_zero_data_length() {
     // Source key is a wallet.
     let source = Keypair::new();
 
-    // Create an account owned by mpl-token-auth-rules.
+    // Create an account owned by tpl-token-auth-rules.
     let program_owned_account = Keypair::new();
     let rent = context.banks_client.get_rent().await.unwrap();
     let tx = Transaction::new_signed_with_payer(
@@ -1031,7 +1031,7 @@ async fn prog_owned_but_zero_data_length() {
             &program_owned_account.pubkey(),
             rent.minimum_balance(0),
             0,
-            &mpl_token_auth_rules::ID,
+            &tpl_token_auth_rules::ID,
         )],
         Some(&context.payer.pubkey()),
         &[&context.payer, &program_owned_account],
@@ -1052,7 +1052,7 @@ async fn prog_owned_but_zero_data_length() {
     assert_eq!(0, on_chain_account.data.len());
 
     // Verify account ownership.
-    assert_eq!(mpl_token_auth_rules::ID, on_chain_account.owner);
+    assert_eq!(tpl_token_auth_rules::ID, on_chain_account.owner);
 
     // Store the payload of data to validate against the rule definition.
     let payload = Payload::from([
@@ -1101,7 +1101,7 @@ async fn prog_owned_but_zero_data_length() {
     // Check that error is what we expect.  Although the program owner is correct the data length is zero
     // so it fails the rule.
     match err {
-        solana_program_test::BanksClientError::TransactionError(
+        trezoa_program_test::BanksClientError::TransactionError(
             TransactionError::InstructionError(_, InstructionError::Custom(error)),
         ) => {
             assert_eq!(error, RuleSetError::DataIsEmpty as u32);

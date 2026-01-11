@@ -3,7 +3,7 @@
 pub mod utils;
 
 use borsh::BorshSerialize;
-use mpl_token_auth_rules::{
+use tpl_token_auth_rules::{
     error::RuleSetError,
     instruction::{builders::ValidateBuilder, InstructionBuilder, ValidateArgs},
     payload::{Payload, PayloadType},
@@ -15,9 +15,9 @@ use mpl_token_auth_rules::{
 };
 use rmp_serde::Serializer;
 use serde::Serialize;
-use solana_program::instruction::AccountMeta;
-use solana_program_test::tokio;
-use solana_sdk::{signature::Signer, signer::keypair::Keypair};
+use trezoa_program::instruction::AccountMeta;
+use trezoa_program_test::tokio;
+use trezoa_sdk::{signature::Signer, signer::keypair::Keypair};
 use utils::{cmp_slice, program_test, Operation, PayloadKey};
 
 #[tokio::test]
@@ -111,7 +111,7 @@ async fn test_update_ruleset_data_integrity() {
     // Create RuleSet 2 and update on chain
     // --------------------------------
     let program_owned = Rule::ProgramOwned {
-        program: mpl_token_auth_rules::ID,
+        program: tpl_token_auth_rules::ID,
         field: PayloadKey::Destination.to_string(),
     };
 

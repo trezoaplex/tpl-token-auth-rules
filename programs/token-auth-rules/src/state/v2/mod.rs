@@ -7,7 +7,7 @@ pub use rule_set_v2::*;
 pub use rule_v2::*;
 
 use bytemuck::{AnyBitPattern, NoUninit, Pod, Zeroable};
-use solana_program::{account_info::AccountInfo, msg, program_error::ProgramError, pubkey::Pubkey};
+use trezoa_program::{account_info::AccountInfo, msg, program_error::ProgramError, pubkey::Pubkey};
 use std::{collections::HashMap, fmt::Display};
 
 use crate::{error::RuleSetError, payload::Payload, state::RuleResult, types::MAX_NAME_LENGTH};
@@ -56,12 +56,12 @@ pub struct Str32 {
     pub value: [u8; MAX_NAME_LENGTH],
 }
 
-impl Str32 {
+itpl Str32 {
     /// The size of the struct in bytes.
     pub const SIZE: usize = MAX_NAME_LENGTH;
 }
 
-impl Display for Str32 {
+itpl Display for Str32 {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let end_index = self
             .value
@@ -132,7 +132,7 @@ pub enum ConstraintType {
     PubkeyTreeMatch,
 }
 
-impl ConstraintType {
+itpl ConstraintType {
     /// Convert the rule to a corresponding error resulting from the rule failure.
     pub fn to_error(&self) -> ProgramError {
         match self {
@@ -165,7 +165,7 @@ impl ConstraintType {
     }
 }
 
-impl TryFrom<u32> for ConstraintType {
+itpl TryFrom<u32> for ConstraintType {
     // Type of the error generated.
     type Error = RuleSetError;
 
@@ -209,7 +209,7 @@ pub enum Operator {
     Gt,
 }
 
-impl TryFrom<u64> for Operator {
+itpl TryFrom<u64> for Operator {
     // Type of the error generated.
     type Error = RuleSetError;
 

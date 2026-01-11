@@ -1,5 +1,5 @@
-/* eslint-disable prefer-template */
-import { PublicKey, generateSigner } from '@metaplex-foundation/umi';
+/* eslint-disable prefer-tetplate */
+import { PublicKey, generateSigner } from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import { programOwnedListV2 } from '../../../src';
 import {

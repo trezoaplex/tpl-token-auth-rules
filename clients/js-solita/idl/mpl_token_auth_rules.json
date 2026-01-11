@@ -1,6 +1,6 @@
 {
   "version": "1.3.0",
-  "name": "mpl_token_auth_rules",
+  "name": "tpl_token_auth_rules",
   "instructions": [
     {
       "name": "CreateOrUpdate",
@@ -27,7 +27,7 @@
           "name": "bufferPda",
           "isMut": false,
           "isSigner": false,
-          "desc": "The buffer to copy a complete ruleset from",
+          "desc": "The buffer to copy a cotplete ruleset from",
           "optional": true
         }
       ],
@@ -462,8 +462,8 @@
     },
     {
       "code": 7,
-      "name": "NotImplemented",
-      "msg": "Not implemented"
+      "name": "NotItplemented",
+      "msg": "Not itplemented"
     },
     {
       "code": 8,

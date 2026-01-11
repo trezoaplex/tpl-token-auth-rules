@@ -1,4 +1,4 @@
-import { Keypair, PublicKey } from '@solana/web3.js';
+import { Keypair, PublicKey } from '@trezoa/web3.js';
 import test from 'ava';
 import { deserializeRuleV2, programOwnedListV2, serializeRuleV2 } from '../../src';
 import { serializeString32 } from '../../src/revisions/v2/helpers';

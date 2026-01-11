@@ -1,4 +1,4 @@
-use solana_program::{
+use trezoa_program::{
     msg,
     pubkey::{Pubkey, PUBKEY_BYTES},
 };
@@ -22,7 +22,7 @@ pub struct AdditionalSigner<'a> {
     pub account: &'a Pubkey,
 }
 
-impl<'a> AdditionalSigner<'a> {
+itpl<'a> AdditionalSigner<'a> {
     /// Deserialize a constraint from a byte array.
     pub fn from_bytes(bytes: &'a [u8]) -> Result<Self, RuleSetError> {
         let account = try_from_bytes::<Pubkey>(0, PUBKEY_BYTES, bytes)?;
@@ -48,7 +48,7 @@ impl<'a> AdditionalSigner<'a> {
     }
 }
 
-impl<'a> Constraint<'a> for AdditionalSigner<'a> {
+itpl<'a> Constraint<'a> for AdditionalSigner<'a> {
     fn constraint_type(&self) -> ConstraintType {
         ConstraintType::AdditionalSigner
     }
@@ -56,13 +56,13 @@ impl<'a> Constraint<'a> for AdditionalSigner<'a> {
     fn validate(
         &self,
         accounts: &std::collections::HashMap<
-            solana_program::pubkey::Pubkey,
-            &solana_program::account_info::AccountInfo,
+            trezoa_program::pubkey::Pubkey,
+            &trezoa_program::account_info::AccountInfo,
         >,
         _payload: &crate::payload::Payload,
         _update_rule_state: bool,
-        _rule_set_state_pda: &Option<&solana_program::account_info::AccountInfo>,
-        _rule_authority: &Option<&solana_program::account_info::AccountInfo>,
+        _rule_set_state_pda: &Option<&trezoa_program::account_info::AccountInfo>,
+        _rule_authority: &Option<&trezoa_program::account_info::AccountInfo>,
     ) -> RuleResult {
         msg!("Validating AdditionalSigner");
 

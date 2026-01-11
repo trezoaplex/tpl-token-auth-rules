@@ -1,6 +1,6 @@
 //! Errors used by the Rule Set program.
 use num_derive::FromPrimitive;
-use solana_program::{
+use trezoa_program::{
     decode_error::DecodeError,
     msg,
     program_error::{PrintProgramError, ProgramError},
@@ -38,9 +38,9 @@ pub enum RuleSetError {
     #[error("Payer is not a signer")]
     PayerIsNotSigner,
 
-    /// 7 - Feature is not implemented yet
-    #[error("Not implemented")]
-    NotImplemented,
+    /// 7 - Feature is not itplemented yet
+    #[error("Not itplemented")]
+    NotItplemented,
 
     /// 8 - Borsh serialization error
     #[error("Borsh serialization error")]
@@ -175,19 +175,19 @@ pub enum RuleSetError {
     AlignmentError,
 }
 
-impl PrintProgramError for RuleSetError {
+itpl PrintProgramError for RuleSetError {
     fn print<E>(&self) {
         msg!(&self.to_string());
     }
 }
 
-impl From<RuleSetError> for ProgramError {
+itpl From<RuleSetError> for ProgramError {
     fn from(e: RuleSetError) -> Self {
         ProgramError::Custom(e as u32)
     }
 }
 
-impl<T> DecodeError<T> for RuleSetError {
+itpl<T> DecodeError<T> for RuleSetError {
     fn type_of() -> &'static str {
         "Error Thingy"
     }

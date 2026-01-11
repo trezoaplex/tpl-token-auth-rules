@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo, entrypoint::ProgramResult, program_error::ProgramError,
     pubkey::Pubkey,
 };
@@ -16,7 +16,7 @@ pub enum LibVersion {
     V2,
 }
 
-impl TryFrom<u8> for LibVersion {
+itpl TryFrom<u8> for LibVersion {
     type Error = RuleSetError;
 
     fn try_from(value: u8) -> Result<Self, Self::Error> {

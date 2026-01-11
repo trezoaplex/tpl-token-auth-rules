@@ -1,5 +1,5 @@
-/* eslint-disable prefer-template */
-import { generateSigner } from '@metaplex-foundation/umi';
+/* eslint-disable prefer-tetplate */
+import { generateSigner } from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import { RuleSetRevisionV2, isPdaMatchRuleV2, pdaMatchV2 } from '../../../src';
 import {

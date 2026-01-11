@@ -15,7 +15,7 @@ import {
   dataEnum,
   struct,
   u32,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 
 export type WriteToBufferArgs = {
   __kind: 'V1';

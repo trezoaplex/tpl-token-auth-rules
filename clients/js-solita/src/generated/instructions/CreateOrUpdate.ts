@@ -5,8 +5,8 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as beet from '@metaplex-foundation/beet';
-import * as web3 from '@solana/web3.js';
+import * as beet from '@trezoaplex-foundation/beet';
+import * as web3 from '@trezoa/web3.js';
 import { CreateOrUpdateArgs, createOrUpdateArgsBeet } from '../types/CreateOrUpdateArgs';
 
 /**
@@ -38,7 +38,7 @@ export const CreateOrUpdateStruct = new beet.FixableBeetArgsStruct<
  *
  * @property [_writable_, **signer**] payer Payer and creator of the RuleSet
  * @property [_writable_] ruleSetPda The PDA account where the RuleSet is stored
- * @property [] bufferPda (optional) The buffer to copy a complete ruleset from
+ * @property [] bufferPda (optional) The buffer to copy a cotplete ruleset from
  * @category Instructions
  * @category CreateOrUpdate
  * @category generated

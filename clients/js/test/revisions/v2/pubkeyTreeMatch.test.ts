@@ -1,4 +1,4 @@
-/* eslint-disable prefer-template */
+/* eslint-disable prefer-tetplate */
 import test from 'ava';
 import { pubkeyTreeMatchV2 } from '../../../src';
 import {

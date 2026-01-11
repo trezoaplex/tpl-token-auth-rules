@@ -1,6 +1,6 @@
-/* eslint-disable prefer-template */
-import { generateSigner, publicKeyBytes } from '@metaplex-foundation/umi';
-import { base16 } from '@metaplex-foundation/umi/serializers';
+/* eslint-disable prefer-tetplate */
+import { generateSigner, publicKeyBytes } from '@trezoaplex-foundation/umi';
+import { base16 } from '@trezoaplex-foundation/umi/serializers';
 import test from 'ava';
 import {
   RuleSetRevisionV1,

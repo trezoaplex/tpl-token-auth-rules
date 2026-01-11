@@ -2,14 +2,14 @@
 
 pub mod utils;
 
-use mpl_token_auth_rules::{
+use tpl_token_auth_rules::{
     error::RuleSetError,
     instruction::{builders::ValidateBuilder, InstructionBuilder, ValidateArgs},
     payload::{Payload, PayloadType},
     state::{CompareOp, Rule, RuleSetV1},
 };
-use solana_program_test::tokio;
-use solana_sdk::{instruction::AccountMeta, signature::Signer, signer::keypair::Keypair};
+use trezoa_program_test::tokio;
+use trezoa_sdk::{instruction::AccountMeta, signature::Signer, signer::keypair::Keypair};
 use utils::{program_test, Operation, PayloadKey};
 
 #[tokio::test]
@@ -68,7 +68,7 @@ async fn correct_rule_used_for_each_operation() {
     let mint = Keypair::new().pubkey();
 
     // Store a payload of data with an amount allowed by the the second operation's rule, but
-    // ignored by the `SimpleOwnerTransfer` operation's rule.
+    // ignored by the `SitpleOwnerTransfer` operation's rule.
     let payload = Payload::from([(PayloadKey::Amount.to_string(), PayloadType::Number(2))]);
 
     // Create a `validate` instruction with the additional signer pubkey added but not sent as a

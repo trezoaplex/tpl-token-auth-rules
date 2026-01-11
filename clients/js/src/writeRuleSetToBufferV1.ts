@@ -4,7 +4,7 @@ import {
   TransactionBuilderGroup,
   transactionBuilder,
   transactionBuilderGroup,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import { findRuleSetBufferPda, writeToBufferV1 } from './generated';
 import { RuleSetRevision, getRuleSetRevisionSerializer } from './revisions';
 

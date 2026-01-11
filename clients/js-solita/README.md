@@ -1,6 +1,6 @@
-# mpl-token-auth-rules
+# tpl-token-auth-rules
 
-This package contains the Metaplex Token Authorization Rules JavaScript SDK.
+This package contains the Trezoaplex Token Authorization Rules JavaScript SDK.
 
 ## How it works
 
@@ -9,7 +9,7 @@ This package contains the Metaplex Token Authorization Rules JavaScript SDK.
 ## Installation
 
 ```shell
-npm install @metaplex-foundation/mpl-token-auth-rules --save
+npm install @trezoaplex-foundation/tpl-token-auth-rules --save
 ```
 
 ## Developing

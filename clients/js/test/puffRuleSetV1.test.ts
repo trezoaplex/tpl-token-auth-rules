@@ -1,4 +1,4 @@
-import { generateSigner, some } from '@metaplex-foundation/umi';
+import { generateSigner, some } from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import {
   createOrUpdateV1,

@@ -1,5 +1,5 @@
-import { createOrUpdateLargeRuleset } from './helpers/mpl-token-auth-rules';
-import { Keypair, Connection, LAMPORTS_PER_SOL, PublicKey } from '@solana/web3.js';
+import { createOrUpdateLargeRuleset } from './helpers/tpl-token-auth-rules';
+import { Keypair, Connection, LAMPORTS_PER_TRZ, PublicKey } from '@trezoa/web3.js';
 import { program } from 'commander';
 import log from 'loglevel';
 import * as fs from 'fs';
@@ -11,16 +11,16 @@ import {
   isRuleSetV1,
   isRuleSetV2,
   serializeRuleSetRevision,
-} from '@metaplex-foundation/mpl-token-auth-rules';
+} from '@trezoaplex-foundation/tpl-token-auth-rules';
 import colorizeJson from 'json-colorizer';
 
 //-----------//
 // Constants //
 //-----------//
 
-const MAINNET_DEFAULT_RPC = 'https://api.mainnet-beta.solana.com';
+const MAINNET_DEFAULT_RPC = 'https://api.mainnet-beta.trezoa.com';
 
-const DEVNET_DEFAULT_RPC = 'https://api.devnet.solana.com';
+const DEVNET_DEFAULT_RPC = 'https://api.devnet.trezoa.com';
 
 const LOCALNET_DEFAULT_RPC = 'http://127.0.0.1:8899';
 
@@ -31,9 +31,9 @@ const LOCALNET_DEFAULT_RPC = 'http://127.0.0.1:8899';
 program
   .command('create')
   .description('creates a new rule set revision')
-  .option('-e, --env <string>', 'Solana cluster env name', 'devnet')
+  .option('-e, --env <string>', 'Trezoa cluster env name', 'devnet')
   .option('-r, --rpc <string>', 'The endpoint to connect to')
-  .option('-k, --keypair <file>', 'Solana wallet file')
+  .option('-k, --keypair <file>', 'Trezoa wallet file')
   .option('-l, --log-level <string>', 'Log level', setLogLevel)
   .option('--revision <file>', 'The rule set revision json file')
   .action(async (_directory, cmd) => {
@@ -48,7 +48,7 @@ program
     if (rpc == LOCALNET_DEFAULT_RPC) {
       const airdropSignature = await connection.requestAirdrop(
         payer.publicKey,
-        10 * LAMPORTS_PER_SOL,
+        10 * LAMPORTS_PER_TRZ,
       );
       await connection.confirmTransaction(airdropSignature);
     }
@@ -82,9 +82,9 @@ program
 program
   .command('convert')
   .description('converts a rule set revision from V1 to V2')
-  .option('-e, --env <string>', 'Solana cluster env name', 'devnet')
+  .option('-e, --env <string>', 'Trezoa cluster env name', 'devnet')
   .option('-r, --rpc <string>', 'The endpoint to connect to')
-  .option('-k, --keypair <path>', 'Solana wallet file')
+  .option('-k, --keypair <path>', 'Trezoa wallet file')
   .option('-l, --log-level <string>', 'Log level', setLogLevel)
   .option('-a, --address <string>', 'The address of the rule set')
   .action(async (_directory, cmd) => {
@@ -120,7 +120,7 @@ program
     if (rpc == LOCALNET_DEFAULT_RPC) {
       const airdropSignature = await connection.requestAirdrop(
         payer.publicKey,
-        10 * LAMPORTS_PER_SOL,
+        10 * LAMPORTS_PER_TRZ,
       );
       await connection.confirmTransaction(airdropSignature);
     }
@@ -145,7 +145,7 @@ program
 program
   .command('print')
   .description('prints the latest rule set revision as a JSON object')
-  .option('-e, --env <string>', 'Solana cluster env name', 'devnet')
+  .option('-e, --env <string>', 'Trezoa cluster env name', 'devnet')
   .option('-r, --rpc <string>', 'The endpoint to connect to')
   .option('-l, --log-level <string>', 'Log level', setLogLevel)
   .option('-a, --address <string>', 'The address of the rule set')

@@ -1,16 +1,16 @@
 lockfileVersion: '6.0'
 
 dependencies:
-  '@metaplex-foundation/mpl-token-auth-rules':
+  '@trezoaplex-foundation/tpl-token-auth-rules':
     specifier: file:../js-solita
     version: file:../js-solita
   '@msgpack/msgpack':
     specifier: ^2.8.0
     version: 2.8.0
-  '@solana/spl-token':
+  '@trezoa/tpl-token':
     specifier: ^0.3.4
-    version: 0.3.4(@solana/web3.js@1.56.2)
-  '@solana/web3.js':
+    version: 0.3.4(@trezoa/web3.js@1.56.2)
+  '@trezoa/web3.js':
     specifier: ^1.56.2
     version: 1.56.2
   '@types/node':
@@ -96,11 +96,11 @@ packages:
       '@jridgewell/sourcemap-codec': 1.4.15
     dev: true
 
-  /@metaplex-foundation/beet-solana@0.4.0:
+  /@trezoaplex-foundation/beet-trezoa@0.4.0:
     resolution: {integrity: sha512-B1L94N3ZGMo53b0uOSoznbuM5GBNJ8LwSeznxBxJ+OThvfHQ4B5oMUqb+0zdLRfkKGS7Q6tpHK9P+QK0j3w2cQ==}
     dependencies:
-      '@metaplex-foundation/beet': 0.7.1
-      '@solana/web3.js': 1.76.0
+      '@trezoaplex-foundation/beet': 0.7.1
+      '@trezoa/web3.js': 1.76.0
       bs58: 5.0.0
       debug: 4.3.4
     transitivePeerDependencies:
@@ -110,7 +110,7 @@ packages:
       - utf-8-validate
     dev: false
 
-  /@metaplex-foundation/beet@0.7.1:
+  /@trezoaplex-foundation/beet@0.7.1:
     resolution: {integrity: sha512-hNCEnS2WyCiYyko82rwuISsBY3KYpe828ubsd2ckeqZr7tl0WVLivGkoyA/qdiaaHEBGdGl71OpfWa2rqL3DiA==}
     dependencies:
       ansicolors: 0.3.2
@@ -120,7 +120,7 @@ packages:
       - supports-color
     dev: false
 
-  /@metaplex-foundation/cusper@0.0.2:
+  /@trezoaplex-foundation/cusper@0.0.2:
     resolution: {integrity: sha512-S9RulC2fFCFOQraz61bij+5YCHhSO9llJegK8c8Y6731fSi6snUSQJdCUqYS8AIgR0TKbQvdvgSyIIdbDFZbBA==}
     dev: false
 
@@ -147,12 +147,12 @@ packages:
     resolution: {integrity: sha512-hOUk6AyBFmqVrv7k5WAw/LpszxVbj9gGN4JRkIX52fdFAj1UA61KXmZDvqVEm+pOyec3+fIeZB02LYa/pWOArw==}
     dev: false
 
-  /@solana/buffer-layout-utils@0.2.0:
+  /@trezoa/buffer-layout-utils@0.2.0:
     resolution: {integrity: sha512-szG4sxgJGktbuZYDg2FfNmkMi0DYQoVjN2h7ta1W1hPrwzarcFLBq9UpX1UjNXsNpT9dn+chgprtWGioUAr4/g==}
     engines: {node: '>= 10'}
     dependencies:
-      '@solana/buffer-layout': 4.0.1
-      '@solana/web3.js': 1.56.2
+      '@trezoa/buffer-layout': 4.0.1
+      '@trezoa/web3.js': 1.56.2
       bigint-buffer: 1.1.5
       bignumber.js: 9.1.1
     transitivePeerDependencies:
@@ -161,22 +161,22 @@ packages:
       - utf-8-validate
     dev: false
 
-  /@solana/buffer-layout@4.0.1:
+  /@trezoa/buffer-layout@4.0.1:
     resolution: {integrity: sha512-E1ImOIAD1tBZFRdjeM4/pzTiTApC0AOBGwyAMS4fwIodCWArzJ3DWdoh8cKxeFM2fElkxBh2Aqts1BPC373rHA==}
     engines: {node: '>=5.10'}
     dependencies:
       buffer: 6.0.3
     dev: false
 
-  /@solana/spl-token@0.3.4(@solana/web3.js@1.56.2):
+  /@trezoa/tpl-token@0.3.4(@trezoa/web3.js@1.56.2):
     resolution: {integrity: sha512-Mi1vk6qf9eeXjB5X6GKo0ePbOorl/CpTqQediohhjefYmanH2K9KxpckUfwV8VQkWSNTKCyrTfkyDWuljFBVNw==}
     engines: {node: '>=16'}
     peerDependencies:
-      '@solana/web3.js': ^1.47.4
+      '@trezoa/web3.js': ^1.47.4
     dependencies:
-      '@solana/buffer-layout': 4.0.1
-      '@solana/buffer-layout-utils': 0.2.0
-      '@solana/web3.js': 1.56.2
+      '@trezoa/buffer-layout': 4.0.1
+      '@trezoa/buffer-layout-utils': 0.2.0
+      '@trezoa/web3.js': 1.56.2
       buffer: 6.0.3
     transitivePeerDependencies:
       - bufferutil
@@ -184,15 +184,15 @@ packages:
       - utf-8-validate
     dev: false
 
-  /@solana/spl-token@0.3.7(@solana/web3.js@1.76.0):
+  /@trezoa/tpl-token@0.3.7(@trezoa/web3.js@1.76.0):
     resolution: {integrity: sha512-bKGxWTtIw6VDdCBngjtsGlKGLSmiu/8ghSt/IOYJV24BsymRbgq7r12GToeetpxmPaZYLddKwAz7+EwprLfkfg==}
     engines: {node: '>=16'}
     peerDependencies:
-      '@solana/web3.js': ^1.47.4
+      '@trezoa/web3.js': ^1.47.4
     dependencies:
-      '@solana/buffer-layout': 4.0.1
-      '@solana/buffer-layout-utils': 0.2.0
-      '@solana/web3.js': 1.76.0
+      '@trezoa/buffer-layout': 4.0.1
+      '@trezoa/buffer-layout-utils': 0.2.0
+      '@trezoa/web3.js': 1.76.0
       buffer: 6.0.3
     transitivePeerDependencies:
       - bufferutil
@@ -200,7 +200,7 @@ packages:
       - utf-8-validate
     dev: false
 
-  /@solana/web3.js@1.56.2:
+  /@trezoa/web3.js@1.56.2:
     resolution: {integrity: sha512-ByWfNA8H/1EB4g0749uhkQ0zZZAQealzRmmT3UMIv3xe0DeHwnrzQUavBtAlHNMrKqLHu8kd+XtPci6zreMjjA==}
     engines: {node: '>=12.20.0'}
     dependencies:
@@ -208,7 +208,7 @@ packages:
       '@noble/ed25519': 1.7.3
       '@noble/hashes': 1.3.0
       '@noble/secp256k1': 1.7.1
-      '@solana/buffer-layout': 4.0.1
+      '@trezoa/buffer-layout': 4.0.1
       bigint-buffer: 1.1.5
       bn.js: 5.2.1
       borsh: 0.7.0
@@ -226,13 +226,13 @@ packages:
       - utf-8-validate
     dev: false
 
-  /@solana/web3.js@1.76.0:
+  /@trezoa/web3.js@1.76.0:
     resolution: {integrity: sha512-aJtF/nTs+9St+KtTK/wgVJ+SinfjYzn+3w1ygYIPw8ST6LH+qHBn8XkodgDTwlv/xzNkaVz1kkUDOZ8BPXyZWA==}
     dependencies:
       '@babel/runtime': 7.21.5
       '@noble/curves': 1.0.0
       '@noble/hashes': 1.3.0
-      '@solana/buffer-layout': 4.0.1
+      '@trezoa/buffer-layout': 4.0.1
       agentkeepalive: 4.3.0
       bigint-buffer: 1.1.5
       bn.js: 5.2.1
@@ -807,7 +807,7 @@ packages:
       minimatch: 3.1.2
       pstree.remy: 1.1.8
       semver: 5.7.1
-      simple-update-notifier: 1.1.0
+      sitple-update-notifier: 1.1.0
       supports-color: 5.5.0
       touch: 3.1.0
       undefsafe: 2.0.5
@@ -883,7 +883,7 @@ packages:
     hasBin: true
     dev: true
 
-  /simple-update-notifier@1.1.0:
+  /sitple-update-notifier@1.1.0:
     resolution: {integrity: sha512-VpsrsJSUcJEseSbMHkrsrAVSdvVS5I96Qo1QAQ4FxQ9wXFcB+pjj7FB7/us9+GcgfW4ziHtYMc1J0PLczb55mg==}
     engines: {node: '>=8.10.0'}
     dependencies:
@@ -1048,15 +1048,15 @@ packages:
 
   file:../js-solita:
     resolution: {directory: ../js-solita, type: directory}
-    name: '@metaplex-foundation/mpl-token-auth-rules'
+    name: '@trezoaplex-foundation/tpl-token-auth-rules'
     version: 1.2.0
     dependencies:
-      '@metaplex-foundation/beet': 0.7.1
-      '@metaplex-foundation/beet-solana': 0.4.0
-      '@metaplex-foundation/cusper': 0.0.2
+      '@trezoaplex-foundation/beet': 0.7.1
+      '@trezoaplex-foundation/beet-trezoa': 0.4.0
+      '@trezoaplex-foundation/cusper': 0.0.2
       '@msgpack/msgpack': 2.8.0
-      '@solana/spl-token': 0.3.7(@solana/web3.js@1.76.0)
-      '@solana/web3.js': 1.76.0
+      '@trezoa/tpl-token': 0.3.7(@trezoa/web3.js@1.76.0)
+      '@trezoa/web3.js': 1.76.0
       bn.js: 5.2.1
     transitivePeerDependencies:
       - bufferutil

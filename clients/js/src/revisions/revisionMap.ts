@@ -1,4 +1,4 @@
-import { Serializer, mergeBytes } from '@metaplex-foundation/umi/serializers';
+import { Serializer, mergeBytes } from '@trezoaplex-foundation/umi/serializers';
 import {
   getRuleSetHeaderSerializer,
   getRuleSetRevisionMapV1Serializer,

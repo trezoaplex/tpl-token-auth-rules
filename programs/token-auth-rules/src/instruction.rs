@@ -1,8 +1,8 @@
 use crate::payload::Payload;
 use borsh::{BorshDeserialize, BorshSerialize};
-use mpl_token_metadata_context_derive::AccountContext;
+use tpl_token_metadata_context_derive::AccountContext;
 use shank::ShankInstruction;
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo,
     instruction::{AccountMeta, Instruction},
 };
@@ -11,7 +11,7 @@ use solana_program::{
 #[derive(BorshSerialize, BorshDeserialize, PartialEq, Eq, Debug, Clone)]
 /// Args for `create` instruction.
 pub enum CreateOrUpdateArgs {
-    /// V1 implementation of the `create` instruction arguments.
+    /// V1 itplementation of the `create` instruction arguments.
     V1 {
         /// RuleSet pre-serialized by caller. Both MessagePack and Bytemuck formats
         /// are supported.
@@ -23,7 +23,7 @@ pub enum CreateOrUpdateArgs {
 #[derive(BorshSerialize, BorshDeserialize, PartialEq, Eq, Debug, Clone)]
 /// Args for `validate` instruction.
 pub enum ValidateArgs {
-    /// V1 implementation of the `validate` instruction arguments.
+    /// V1 itplementation of the `validate` instruction arguments.
     V1 {
         /// `Operation` to validate.
         operation: String,
@@ -40,7 +40,7 @@ pub enum ValidateArgs {
 #[derive(BorshSerialize, BorshDeserialize, PartialEq, Eq, Debug, Clone)]
 /// Args for `append_to_rule_set` instruction.
 pub enum WriteToBufferArgs {
-    /// V1 implementation of the `create` instruction arguments.
+    /// V1 itplementation of the `create` instruction arguments.
     V1 {
         /// RuleSet pre-serialized by caller into the MessagePack format.
         serialized_rule_set: Vec<u8>,
@@ -53,7 +53,7 @@ pub enum WriteToBufferArgs {
 #[derive(BorshSerialize, BorshDeserialize, PartialEq, Eq, Debug, Clone)]
 /// Args for `append_to_rule_set` instruction.
 pub enum PuffRuleSetArgs {
-    /// V1 implementation of the `create` instruction arguments.
+    /// V1 itplementation of the `create` instruction arguments.
     V1 {
         /// RuleSet name.
         rule_set_name: String,
@@ -68,7 +68,7 @@ pub enum RuleSetInstruction {
     #[account(0, signer, writable, name="payer", desc="Payer and creator of the RuleSet")]
     #[account(1, writable, name="rule_set_pda", desc = "The PDA account where the RuleSet is stored")]
     #[account(2, name = "system_program", desc = "System program")]
-    #[account(3, optional, name="buffer_pda", desc = "The buffer to copy a complete ruleset from")]
+    #[account(3, optional, name="buffer_pda", desc = "The buffer to copy a cotplete ruleset from")]
     CreateOrUpdate(CreateOrUpdateArgs),
 
     /// This instruction executes the RuleSet stored in the rule_set PDA account by calling the
@@ -102,12 +102,12 @@ pub enum RuleSetInstruction {
 }
 
 /// Builds a `CreateOrUpdate` instruction.
-impl InstructionBuilder for builders::CreateOrUpdate {
-    fn instruction(&self) -> solana_program::instruction::Instruction {
+itpl InstructionBuilder for builders::CreateOrUpdate {
+    fn instruction(&self) -> trezoa_program::instruction::Instruction {
         let mut accounts = vec![
             AccountMeta::new(self.payer, true),
             AccountMeta::new(self.rule_set_pda, false),
-            AccountMeta::new_readonly(solana_program::system_program::id(), false),
+            AccountMeta::new_readonly(trezoa_program::system_program::id(), false),
         ];
 
         if let Some(buffer_pda) = self.buffer_pda {
@@ -127,12 +127,12 @@ impl InstructionBuilder for builders::CreateOrUpdate {
 }
 
 /// Builds a `Validate` instruction.
-impl InstructionBuilder for builders::Validate {
-    fn instruction(&self) -> solana_program::instruction::Instruction {
+itpl InstructionBuilder for builders::Validate {
+    fn instruction(&self) -> trezoa_program::instruction::Instruction {
         let mut accounts = vec![
             AccountMeta::new_readonly(self.rule_set_pda, false),
             AccountMeta::new_readonly(self.mint, false),
-            AccountMeta::new_readonly(solana_program::system_program::id(), false),
+            AccountMeta::new_readonly(trezoa_program::system_program::id(), false),
         ];
 
         // Add optional account or `crate::ID`.
@@ -169,12 +169,12 @@ impl InstructionBuilder for builders::Validate {
 }
 
 /// Builds a `WriteToBuffer` instruction.
-impl InstructionBuilder for builders::WriteToBuffer {
-    fn instruction(&self) -> solana_program::instruction::Instruction {
+itpl InstructionBuilder for builders::WriteToBuffer {
+    fn instruction(&self) -> trezoa_program::instruction::Instruction {
         let accounts = vec![
             AccountMeta::new(self.payer, true),
             AccountMeta::new(self.buffer_pda, false),
-            AccountMeta::new_readonly(solana_program::system_program::id(), false),
+            AccountMeta::new_readonly(trezoa_program::system_program::id(), false),
         ];
 
         Instruction {
@@ -188,12 +188,12 @@ impl InstructionBuilder for builders::WriteToBuffer {
 }
 
 /// Builds a `PuffRuleSet` instruction.
-impl InstructionBuilder for builders::PuffRuleSet {
-    fn instruction(&self) -> solana_program::instruction::Instruction {
+itpl InstructionBuilder for builders::PuffRuleSet {
+    fn instruction(&self) -> trezoa_program::instruction::Instruction {
         let accounts = vec![
             AccountMeta::new(self.payer, true),
             AccountMeta::new(self.rule_set_pda, false),
-            AccountMeta::new_readonly(solana_program::system_program::id(), false),
+            AccountMeta::new_readonly(trezoa_program::system_program::id(), false),
         ];
 
         Instruction {
@@ -217,5 +217,5 @@ pub struct Context<'a, T> {
 /// A trait for building an instruction.
 pub trait InstructionBuilder {
     /// The required function to return the built instruction.
-    fn instruction(&self) -> solana_program::instruction::Instruction;
+    fn instruction(&self) -> trezoa_program::instruction::Instruction;
 }

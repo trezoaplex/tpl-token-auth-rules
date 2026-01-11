@@ -18,8 +18,8 @@ import {
   deserializeAccount,
   gpaBuilder,
   publicKey as toPublicKey,
-} from '@metaplex-foundation/umi';
-import { Serializer, i64, struct } from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi';
+import { Serializer, i64, struct } from '@trezoaplex-foundation/umi/serializers';
 import { Key, KeyArgs, getKeySerializer } from '../types';
 
 export type FrequencyAccount = Account<FrequencyAccountAccountData>;
@@ -119,7 +119,7 @@ export function getFrequencyAccountGpaBuilder(
   context: Pick<Context, 'rpc' | 'programs'>
 ) {
   const programId = context.programs.getPublicKey(
-    'mplTokenAuthRules',
+    'tplTokenAuthRules',
     'auth9SigNpDKz4sJJ1DfCTuZrZNSAgh9sFD3rboVmgg'
   );
   return gpaBuilder(context, programId)

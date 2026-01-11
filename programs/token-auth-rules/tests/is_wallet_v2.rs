@@ -2,14 +2,14 @@
 
 pub mod utils;
 
-use mpl_token_auth_rules::{
+use tpl_token_auth_rules::{
     error::RuleSetError,
     instruction::{builders::ValidateBuilder, InstructionBuilder, ValidateArgs},
     payload::{Payload, PayloadType},
     state::{IsWallet, RuleSetV2},
 };
-use solana_program_test::tokio;
-use solana_sdk::{instruction::AccountMeta, signature::Signer, signer::keypair::Keypair};
+use trezoa_program_test::tokio;
+use trezoa_sdk::{instruction::AccountMeta, signature::Signer, signer::keypair::Keypair};
 use utils::{program_test, Operation, PayloadKey};
 
 #[tokio::test]
@@ -40,7 +40,7 @@ async fn is_wallet_v2() {
             .await;
 
     // --------------------------------
-    // Validate not implemented
+    // Validate not itplemented
     // (this will become pass later)
     // --------------------------------
     // Keypair to check.
@@ -75,5 +75,5 @@ async fn is_wallet_v2() {
     let err = process_failing_validate_ix!(&mut context, validate_ix, vec![], None).await;
 
     // Check that error is what we expect.
-    assert_custom_error!(err, RuleSetError::NotImplemented);
+    assert_custom_error!(err, RuleSetError::NotItplemented);
 }

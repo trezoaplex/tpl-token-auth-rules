@@ -1,4 +1,4 @@
-use solana_program::{
+use trezoa_program::{
     msg,
     pubkey::{Pubkey, PUBKEY_BYTES},
 };
@@ -24,7 +24,7 @@ pub struct PubkeyMatch<'a> {
     pub field: &'a Str32,
 }
 
-impl<'a> PubkeyMatch<'a> {
+itpl<'a> PubkeyMatch<'a> {
     /// Deserialize a constraint from a byte array.
     pub fn from_bytes(bytes: &'a [u8]) -> Result<Self, RuleSetError> {
         let pubkey = try_from_bytes::<Pubkey>(0, PUBKEY_BYTES, bytes)?;
@@ -53,7 +53,7 @@ impl<'a> PubkeyMatch<'a> {
     }
 }
 
-impl<'a> Constraint<'a> for PubkeyMatch<'a> {
+itpl<'a> Constraint<'a> for PubkeyMatch<'a> {
     fn constraint_type(&self) -> ConstraintType {
         ConstraintType::PubkeyMatch
     }
@@ -61,13 +61,13 @@ impl<'a> Constraint<'a> for PubkeyMatch<'a> {
     fn validate(
         &self,
         _accounts: &std::collections::HashMap<
-            solana_program::pubkey::Pubkey,
-            &solana_program::account_info::AccountInfo,
+            trezoa_program::pubkey::Pubkey,
+            &trezoa_program::account_info::AccountInfo,
         >,
         payload: &crate::payload::Payload,
         _update_rule_state: bool,
-        _rule_set_state_pda: &Option<&solana_program::account_info::AccountInfo>,
-        _rule_authority: &Option<&solana_program::account_info::AccountInfo>,
+        _rule_set_state_pda: &Option<&trezoa_program::account_info::AccountInfo>,
+        _rule_authority: &Option<&trezoa_program::account_info::AccountInfo>,
     ) -> RuleResult {
         msg!("Validating PubkeyMatch");
 

@@ -1,4 +1,4 @@
-use solana_program::{
+use trezoa_program::{
     msg,
     pubkey::{Pubkey, PUBKEY_BYTES},
 };
@@ -14,7 +14,7 @@ use crate::{
 
 /// Constraint representing a comparison based on time between operations.
 ///
-/// Currently not implemented. This constraint is planned check to ensure a certain
+/// Currently not itplemented. This constraint is planned check to ensure a certain
 /// amount of time has passed.  This rule will make use of the `rule_set_state_pda`
 /// optional account passed into `Validate`, and will require the optional
 /// `rule_authority` account to sign.
@@ -23,7 +23,7 @@ pub struct Frequency<'a> {
     pub authority: &'a Pubkey,
 }
 
-impl<'a> Frequency<'a> {
+itpl<'a> Frequency<'a> {
     /// Deserialize a constraint from a byte array.
     pub fn from_bytes(bytes: &'a [u8]) -> Result<Self, RuleSetError> {
         let authority = try_from_bytes::<Pubkey>(0, PUBKEY_BYTES, bytes)?;
@@ -46,7 +46,7 @@ impl<'a> Frequency<'a> {
     }
 }
 
-impl<'a> Constraint<'a> for Frequency<'a> {
+itpl<'a> Constraint<'a> for Frequency<'a> {
     fn constraint_type(&self) -> ConstraintType {
         ConstraintType::Frequency
     }
@@ -54,13 +54,13 @@ impl<'a> Constraint<'a> for Frequency<'a> {
     fn validate(
         &self,
         _accounts: &std::collections::HashMap<
-            solana_program::pubkey::Pubkey,
-            &solana_program::account_info::AccountInfo,
+            trezoa_program::pubkey::Pubkey,
+            &trezoa_program::account_info::AccountInfo,
         >,
         _payload: &crate::payload::Payload,
         _update_rule_state: bool,
-        _rule_set_state_pda: &Option<&solana_program::account_info::AccountInfo>,
-        rule_authority: &Option<&solana_program::account_info::AccountInfo>,
+        _rule_set_state_pda: &Option<&trezoa_program::account_info::AccountInfo>,
+        rule_authority: &Option<&trezoa_program::account_info::AccountInfo>,
     ) -> RuleResult {
         msg!("Validating Frequency");
 
@@ -74,6 +74,6 @@ impl<'a> Constraint<'a> for Frequency<'a> {
             return RuleResult::Error(RuleSetError::MissingAccount.into());
         }
 
-        RuleResult::Error(RuleSetError::NotImplemented.into())
+        RuleResult::Error(RuleSetError::NotItplemented.into())
     }
 }

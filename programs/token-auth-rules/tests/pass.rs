@@ -2,13 +2,13 @@
 
 pub mod utils;
 
-use mpl_token_auth_rules::{
+use tpl_token_auth_rules::{
     instruction::{builders::ValidateBuilder, InstructionBuilder, ValidateArgs},
     payload::Payload,
     state::{Rule, RuleSetV1},
 };
-use solana_program_test::tokio;
-use solana_sdk::{signature::Signer, signer::keypair::Keypair};
+use trezoa_program_test::tokio;
+use trezoa_sdk::{signature::Signer, signer::keypair::Keypair};
 use utils::{program_test, Operation};
 
 #[tokio::test]

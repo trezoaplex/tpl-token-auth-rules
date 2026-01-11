@@ -1,4 +1,4 @@
-use solana_program::{account_info::AccountInfo, entrypoint::ProgramResult, pubkey::Pubkey};
+use trezoa_program::{account_info::AccountInfo, entrypoint::ProgramResult, pubkey::Pubkey};
 
 use crate::{
     error::RuleSetError,
@@ -8,7 +8,7 @@ use crate::{
     utils::{assert_derivation, create_or_allocate_account_raw, resize_or_reallocate_account_raw},
 };
 
-// Function to match on `PuffRuleSet` version and call correct implementation.
+// Function to match on `PuffRuleSet` version and call correct itplementation.
 pub(crate) fn puff_rule_set<'a>(
     program_id: &Pubkey,
     accounts: &'a [AccountInfo<'a>],
@@ -21,7 +21,7 @@ pub(crate) fn puff_rule_set<'a>(
     }
 }
 
-/// V1 implementation of the `puff_rule_set` instruction.
+/// V1 itplementation of the `puff_rule_set` instruction.
 fn puff_rule_set_v1(
     program_id: &Pubkey,
     ctx: Context<PuffRuleSet>,

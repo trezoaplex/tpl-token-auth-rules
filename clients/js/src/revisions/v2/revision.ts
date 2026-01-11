@@ -1,4 +1,4 @@
-import { PublicKey, publicKey } from '@metaplex-foundation/umi';
+import { PublicKey, publicKey } from '@trezoaplex-foundation/umi';
 import {
   Serializer,
   array,
@@ -6,7 +6,7 @@ import {
   publicKey as publicKeySerializer,
   string,
   u32,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import { RuleSetRevisionV1, RuleV1 } from '../v1';
 import { additionalSignerV2 } from './additionalSigner';
 import { allV2 } from './all';

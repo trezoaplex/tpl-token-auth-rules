@@ -3,7 +3,7 @@
 pub mod utils;
 
 use borsh::BorshDeserialize;
-use mpl_token_auth_rules::{
+use tpl_token_auth_rules::{
     state::{All, Amount, ProgramOwnedList, RuleSetV2},
     state::{
         CompareOp, Rule, RuleSetHeader, RuleSetRevisionMapV1, RuleSetV1,
@@ -13,16 +13,16 @@ use mpl_token_auth_rules::{
 };
 use rmp_serde::Serializer;
 use serde::Serialize;
-use solana_program::{pubkey, pubkey::Pubkey};
-use solana_program_test::{tokio, ProgramTestContext};
-use solana_sdk::{commitment_config::CommitmentLevel, signature::Signer, signer::keypair::Keypair};
+use trezoa_program::{pubkey, pubkey::Pubkey};
+use trezoa_program_test::{tokio, ProgramTestContext};
+use trezoa_sdk::{commitment_config::CommitmentLevel, signature::Signer, signer::keypair::Keypair};
 use utils::{
     program_test, DelegateScenario, MetadataDelegateRole, Operation, PayloadKey, TokenDelegateRole,
     TransferScenario,
 };
 
 const ADDITIONAL_COMPUTE: u32 = 400_000;
-const RULE_SET_NAME: &str = "Metaplex Royalty RuleSet Dev";
+const RULE_SET_NAME: &str = "Trezoaplex Royalty RuleSet Dev";
 
 // --------------------------------
 // Define Program Allow List
@@ -67,7 +67,7 @@ fn get_composed_rules_v2() -> ComposedRulesV2 {
 
     let nft_amount = Amount::serialize(
         PayloadKey::Amount.to_string(),
-        mpl_token_auth_rules::state::Operator::Eq,
+        tpl_token_auth_rules::state::Operator::Eq,
         1,
     )
     .unwrap();

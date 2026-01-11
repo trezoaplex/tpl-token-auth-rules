@@ -1,5 +1,5 @@
-import * as beet from '@metaplex-foundation/beet';
-import { PublicKey } from '@solana/web3.js';
+import * as beet from '@trezoaplex-foundation/beet';
+import { PublicKey } from '@trezoa/web3.js';
 import { RuleSetRevisionV1, RuleV1 } from '../v1';
 import { additionalSignerV2 } from './additionalSigner';
 import { allV2 } from './all';

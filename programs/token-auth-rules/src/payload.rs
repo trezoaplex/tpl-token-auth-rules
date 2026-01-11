@@ -2,7 +2,7 @@
 use crate::error::RuleSetError;
 use borsh::{BorshDeserialize, BorshSerialize};
 use serde::{Deserialize, Serialize};
-use solana_program::{entrypoint::ProgramResult, pubkey::Pubkey};
+use trezoa_program::{entrypoint::ProgramResult, pubkey::Pubkey};
 use std::collections::HashMap;
 
 #[repr(C)]
@@ -13,7 +13,7 @@ pub struct SeedsVec {
     pub seeds: Vec<Vec<u8>>,
 }
 
-impl SeedsVec {
+itpl SeedsVec {
     /// Create a new `SeedsVec`.
     pub fn new(seeds: Vec<Vec<u8>>) -> Self {
         Self { seeds }
@@ -28,7 +28,7 @@ pub struct ProofInfo {
     pub proof: Vec<[u8; 32]>,
 }
 
-impl ProofInfo {
+itpl ProofInfo {
     /// Create a new `ProofInfo`.
     pub fn new(proof: Vec<[u8; 32]>) -> Self {
         Self { proof }
@@ -58,7 +58,7 @@ pub struct Payload {
     map: HashMap<String, PayloadType>,
 }
 
-impl Payload {
+itpl Payload {
     /// Create a new empty `Payload`.
     pub fn new() -> Self {
         Self {

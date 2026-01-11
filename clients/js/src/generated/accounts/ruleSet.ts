@@ -18,13 +18,13 @@ import {
   deserializeAccount,
   gpaBuilder,
   publicKey as toPublicKey,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   bytes,
   publicKey as publicKeySerializer,
   string,
   u64,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import {
   RuleSetAccountData,
   getRuleSetAccountDataSerializer,
@@ -95,7 +95,7 @@ export function getRuleSetGpaBuilder(
   context: Pick<Context, 'rpc' | 'programs'>
 ) {
   const programId = context.programs.getPublicKey(
-    'mplTokenAuthRules',
+    'tplTokenAuthRules',
     'auth9SigNpDKz4sJJ1DfCTuZrZNSAgh9sFD3rboVmgg'
   );
   return gpaBuilder(context, programId)
@@ -121,7 +121,7 @@ export function findRuleSetPda(
   }
 ): Pda {
   const programId = context.programs.getPublicKey(
-    'mplTokenAuthRules',
+    'tplTokenAuthRules',
     'auth9SigNpDKz4sJJ1DfCTuZrZNSAgh9sFD3rboVmgg'
   );
   return context.eddsa.findPda(programId, [

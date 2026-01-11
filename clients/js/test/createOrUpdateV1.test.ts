@@ -3,7 +3,7 @@ import {
   publicKey,
   publicKeyBytes,
   some,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import {
   Key,

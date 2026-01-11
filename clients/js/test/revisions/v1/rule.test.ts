@@ -1,5 +1,5 @@
-/* eslint-disable prefer-template */
-import { generateSigner, publicKeyBytes } from '@metaplex-foundation/umi';
+/* eslint-disable prefer-tetplate */
+import { generateSigner, publicKeyBytes } from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import { RuleSetRevisionV1, RuleSetRevisionV2, isRuleV1 } from '../../../src';
 import { createUmiSync } from '../../_setup';

@@ -1,3 +1,3 @@
-# Command-Line Interface (CLI) for Metaplex Token Authorization Rules
+# Command-Line Interface (CLI) for Trezoaplex Token Authorization Rules
 
 Details of the CLI can be found on the project's [README](../../README.md#cli).

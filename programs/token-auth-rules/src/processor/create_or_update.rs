@@ -1,5 +1,5 @@
 use borsh::BorshSerialize;
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo, entrypoint::ProgramResult, program_error::ProgramError,
     program_memory::sol_memcpy, pubkey::Pubkey,
 };
@@ -19,7 +19,7 @@ use crate::{
     },
 };
 
-// Function to match on `CreateOrUpdateArgs` version and call correct implementation.
+// Function to match on `CreateOrUpdateArgs` version and call correct itplementation.
 pub(crate) fn create_or_update<'a>(
     program_id: &Pubkey,
     accounts: &'a [AccountInfo<'a>],
@@ -34,7 +34,7 @@ pub(crate) fn create_or_update<'a>(
     }
 }
 
-/// V1 implementation of the `create` instruction.
+/// V1 itplementation of the `create` instruction.
 fn create_or_update_v1(
     program_id: &Pubkey,
     ctx: Context<CreateOrUpdate>,

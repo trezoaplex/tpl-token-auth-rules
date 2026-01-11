@@ -1,4 +1,4 @@
-import { Amman } from '@metaplex-foundation/amman-client';
+import { Amman } from '@trezoaplex-foundation/amman-client';
 import { PROGRAM_ADDRESS } from '../src/generated';
 
 export const amman = Amman.instance({

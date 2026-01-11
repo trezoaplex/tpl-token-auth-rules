@@ -1,10 +1,10 @@
-import { Option, isNone, none, some } from '@metaplex-foundation/umi';
+import { Option, isNone, none, some } from '@trezoaplex-foundation/umi';
 import {
   Serializer,
   bytes,
   mapSerializer,
   u32,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import { RuleSetRevision, getRuleSetRevisionSerializer } from '../revisions';
 
 export type RuleSetRevisionInput = Option<RuleSetRevision>;

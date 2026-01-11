@@ -2,14 +2,14 @@
 
 pub mod utils;
 
-use mpl_token_auth_rules::{
+use tpl_token_auth_rules::{
     error::RuleSetError,
     instruction::{builders::ValidateBuilder, InstructionBuilder, ValidateArgs},
     payload::{Payload, PayloadType},
     state::{ProgramOwnedTree, RuleSetV2},
 };
-use solana_program_test::tokio;
-use solana_sdk::{
+use trezoa_program_test::tokio;
+use trezoa_sdk::{
     instruction::AccountMeta, signature::Signer, signer::keypair::Keypair, system_instruction,
     transaction::Transaction,
 };
@@ -25,8 +25,8 @@ async fn program_owned_tree_v2() {
     // --------------------------------
     // Create RuleSet
     // --------------------------------
-    // Generate a Merkle tree containing mpl-token-auth-rules as a leaf.
-    let tree = create_test_merkle_tree_from_one_leaf(&mpl_token_auth_rules::ID, 4);
+    // Generate a Merkle tree containing tpl-token-auth-rules as a leaf.
+    let tree = create_test_merkle_tree_from_one_leaf(&tpl_token_auth_rules::ID, 4);
 
     // Create a Rule.
     let rule = ProgramOwnedTree::serialize(
@@ -59,7 +59,7 @@ async fn program_owned_tree_v2() {
     // Create a Keypair to simulate a token mint address.
     let mint = Keypair::new();
 
-    // Create an empty account owned by mpl-token-auth-rules.
+    // Create an empty account owned by tpl-token-auth-rules.
     let program_owned_account = Keypair::new();
     let rent = context.banks_client.get_rent().await.unwrap();
     let tx = Transaction::new_signed_with_payer(
@@ -68,7 +68,7 @@ async fn program_owned_tree_v2() {
             &program_owned_account.pubkey(),
             rent.minimum_balance(0),
             0,
-            &mpl_token_auth_rules::ID,
+            &tpl_token_auth_rules::ID,
         )],
         Some(&context.payer.pubkey()),
         &[&context.payer, &program_owned_account],
@@ -89,7 +89,7 @@ async fn program_owned_tree_v2() {
     assert_eq!(0, on_chain_account.data.len());
 
     // Verify account ownership.
-    assert_eq!(mpl_token_auth_rules::ID, on_chain_account.owner);
+    assert_eq!(tpl_token_auth_rules::ID, on_chain_account.owner);
 
     // Store the payload of data to validate against the rule definition.
     let payload = Payload::from([
@@ -163,7 +163,7 @@ async fn program_owned_tree_v2() {
     assert!(on_chain_account.data.iter().any(|&x| x != 0));
 
     // Verify account ownership.
-    assert_eq!(spl_token::ID, on_chain_account.owner);
+    assert_eq!(tpl_token::ID, on_chain_account.owner);
 
     // Store the payload of data to validate against the rule definition.
     let payload = Payload::from([
@@ -205,7 +205,7 @@ async fn program_owned_tree_v2() {
     // --------------------------------
     // Validate fail program owned with data, but bad proof
     // --------------------------------
-    // Our authority key is going to be an account owned by the mpl-token-auth-rules program.
+    // Our authority key is going to be an account owned by the tpl-token-auth-rules program.
     // Any one will do so for convenience we just use the `RuleSet`.
 
     // Get on-chain account.
@@ -220,7 +220,7 @@ async fn program_owned_tree_v2() {
     assert!(on_chain_account.data.iter().any(|&x| x != 0));
 
     // Verify account ownership.
-    assert_eq!(mpl_token_auth_rules::ID, on_chain_account.owner);
+    assert_eq!(tpl_token_auth_rules::ID, on_chain_account.owner);
 
     // Corrupt the Merkle proof.
     let mut incorrect_proof = tree.proof.clone();
@@ -264,7 +264,7 @@ async fn program_owned_tree_v2() {
     // --------------------------------
     // Validate pass
     // --------------------------------
-    // Our authority key is going to be an account owned by the mpl-token-auth-rules program.
+    // Our authority key is going to be an account owned by the tpl-token-auth-rules program.
     // Any one will do so for convenience we just use the `RuleSet`.
 
     // Get on-chain account.
@@ -279,7 +279,7 @@ async fn program_owned_tree_v2() {
     assert!(on_chain_account.data.iter().any(|&x| x != 0));
 
     // Verify account ownership.
-    assert_eq!(mpl_token_auth_rules::ID, on_chain_account.owner);
+    assert_eq!(tpl_token_auth_rules::ID, on_chain_account.owner);
 
     // Store the payload of data to validate against the rule definition.
     let payload = Payload::from([

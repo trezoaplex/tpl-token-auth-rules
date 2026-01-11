@@ -1,16 +1,16 @@
-# Metaplex Token Authorization Rules
+# Trezoaplex Token Authorization Rules
 A program that provides the ability to create and execute rules to restrict common token operations such as transferring and selling.
 
-Read the official documentation [here](https://developers.metaplex.com/token-auth-rules).
+Read the official documentation [here](https://developers.trezoaplex.com/token-auth-rules).
 
 ## Overview
-Authorization rules are variants of a `Rule` enum that implements a `validate()` function.
+Authorization rules are variants of a `Rule` enum that itplements a `validate()` function.
 
 There are **Primitive Rules** and **Composed Rules** that are created by combining of one or more primitive rules.
 
 **Primitive Rules** store any accounts or data needed for evaluation, and at runtime will produce a true or false output based on accounts and a well-defined `Payload` that are passed into the `validate()` function.
 
-**Composed Rules** return a true or false based on whether any or all of the primitive rules return true.  Composed rules can then be combined into higher-level composed rules that implement more complex boolean logic.  Because of the recursive definition of the `Rule` enum, calling `validate()` on a top-level composed rule will start at the top and validate at every level, down to the component primitive rules.
+**Composed Rules** return a true or false based on whether any or all of the primitive rules return true.  Composed rules can then be combined into higher-level composed rules that itplement more cotplex boolean logic.  Because of the recursive definition of the `Rule` enum, calling `validate()` on a top-level composed rule will start at the top and validate at every level, down to the component primitive rules.
 
 ## Getting Started
 
@@ -18,17 +18,17 @@ The packages below can be used to interact with Token Authorization Rules (Token
 
 ### TypeScript
 ```sh
-npm install @metaplex-foundation/mpl-token-auth-rules
+npm install @trezoaplex-foundation/tpl-token-auth-rules
 ```
 
-[See typedoc documentation](https://mpl-token-auth-rules-js-docs.vercel.app/).
+[See typedoc documentation](https://tpl-token-auth-rules-js-docs.vercel.app/).
 
 ### Rust
 ```sh
-cargo add mpl-token-auth-rules
+cargo add tpl-token-auth-rules
 ```
 
-[See crate documentation](https://docs.rs/mpl-token-auth-rules/latest/mpl_token_auth_rules/).
+[See crate documentation](https://docs.rs/tpl-token-auth-rules/latest/tpl_token_auth_rules/).
 
 ## Building
 
@@ -64,7 +64,7 @@ From the root directory of the repository:
 pnpm validator
 ```
 
-This will start a local validator using [Amman](https://github.com/metaplex-foundation/amman).
+This will start a local validator using [Amman](https://github.com/trezoaplex-foundation/amman).
 
 After starting the validator, go to the folder `<ROOT>/clients/js` and run:
 ```sh
@@ -109,16 +109,16 @@ Then, the CLI can be used as
 $ yarn start <COMMAND>
 ```
 
-The folder `./examples` contain several examples of rule sets. You will need to replace the `owner` pubkey value with the pubkey used to run the CLI.
+The folder `./exatples` contain several exatples of rule sets. You will need to replace the `owner` pubkey value with the pubkey used to run the CLI.
 
 > Note that you need to first build the JS SDK.
 
-## Examples
+## Exatples
 
 ### Rust
-**Note: Additional Rust examples can be found in the [program/tests](https://github.com/metaplex-foundation/mpl-token-auth-rules/tree/main/program/tests) directory.**
+**Note: Additional Rust exatples can be found in the [program/tests](https://github.com/trezoaplex-foundation/tpl-token-auth-rules/tree/main/program/tests) directory.**
 ```rust
-use mpl_token_auth_rules::{
+use tpl_token_auth_rules::{
     instruction::{
         builders::{CreateOrUpdateBuilder, ValidateBuilder},
         CreateOrUpdateArgs, InstructionBuilder, ValidateArgs,
@@ -129,9 +129,9 @@ use mpl_token_auth_rules::{
 use num_derive::ToPrimitive;
 use rmp_serde::Serializer;
 use serde::Serialize;
-use solana_client::rpc_client::RpcClient;
-use solana_sdk::{
-    instruction::AccountMeta, native_token::LAMPORTS_PER_SOL, signature::Signer,
+use trezoa_client::rpc_client::RpcClient;
+use trezoa_sdk::{
+    instruction::AccountMeta, native_token::LAMPORTS_PER_TRZ, signature::Signer,
     signer::keypair::Keypair, transaction::Transaction,
 };
 
@@ -143,7 +143,7 @@ pub enum Operation {
     SaleTransfer,
 }
 
-impl ToString for Operation {
+itpl ToString for Operation {
     fn to_string(&self) -> String {
         match self {
             Operation::OwnerTransfer => "OwnerTransfer".to_string(),
@@ -154,14 +154,14 @@ impl ToString for Operation {
 }
 
 fn main() {
-    let url = "https://api.devnet.solana.com".to_string();
+    let url = "https://api.devnet.trezoa.com".to_string();
 
     let rpc_client = RpcClient::new(url);
 
     let payer = Keypair::new();
 
     let signature = rpc_client
-        .request_airdrop(&payer.pubkey(), LAMPORTS_PER_SOL)
+        .request_airdrop(&payer.pubkey(), LAMPORTS_PER_TRZ)
         .unwrap();
 
     loop {
@@ -175,7 +175,7 @@ fn main() {
     // Create RuleSet
     // --------------------------------
     // Find RuleSet PDA.
-    let (rule_set_addr, _ruleset_bump) = mpl_token_auth_rules::pda::find_rule_set_address(
+    let (rule_set_addr, _ruleset_bump) = tpl_token_auth_rules::pda::find_rule_set_address(
         payer.pubkey(),
         "test rule_set".to_string(),
     );
@@ -276,15 +276,15 @@ fn main() {
 ```
 
 ### JavaScript
-**Note: Additional JS examples can be found in the [/cli/](https://github.com/metaplex-foundation/mpl-token-auth-rules/tree/cli) source along with the example rulesets in [/cli/examples/](https://github.com/metaplex-foundation/mpl-token-auth-rules/tree/cli/examples)**
+**Note: Additional JS exatples can be found in the [/cli/](https://github.com/trezoaplex-foundation/tpl-token-auth-rules/tree/cli) source along with the exatple rulesets in [/cli/exatples/](https://github.com/trezoaplex-foundation/tpl-token-auth-rules/tree/cli/exatples)**
 ```js
-import { createCreateInstruction, createTokenAuthorizationRules, PREFIX, PROGRAM_ID } from './helpers/mpl-token-auth-rules';
-import { Keypair, Connection, PublicKey, Transaction, SystemProgram } from '@solana/web3.js';
+import { createCreateInstruction, createTokenAuthorizationRules, PREFIX, PROGRAM_ID } from './helpers/tpl-token-auth-rules';
+import { Keypair, Connection, PublicKey, Transaction, SystemProgram } from '@trezoa/web3.js';
 import {
   findRuleSetPDA,
   getRuleSetRevisionFromJson,
   serializeRuleSetRevision,
-} from '@metaplex-foundation/mpl-token-auth-rules';
+} from '@trezoaplex-foundation/tpl-token-auth-rules';
 
 export const findRuleSetPDA = async (payer: PublicKey, name: string) => {
     return await PublicKey.findProgramAddress(
@@ -330,7 +330,7 @@ export const createTokenAuthorizationRules = async (
 const connection = new Connection("<YOUR_RPC_HERE>", "finalized");
 let payer = Keypair.generate()
 
-const revision = getRuleSetRevisionFromJson(JSON.parse(fs.readFileSync("./examples/v2/pubkey-list-match.json")));
+const revision = getRuleSetRevisionFromJson(JSON.parse(fs.readFileSync("./exatples/v2/pubkey-list-match.json")));
 // Create the rule set revision
 await createTokenAuthorizationRules(connection, payer, name, serializeRuleSetRevision(revision));
 ```

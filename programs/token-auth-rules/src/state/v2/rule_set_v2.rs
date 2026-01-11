@@ -1,4 +1,4 @@
-use solana_program::{
+use trezoa_program::{
     msg,
     program_error::ProgramError,
     program_memory::sol_memcmp,
@@ -34,7 +34,7 @@ pub struct RuleSetV2<'a> {
     pub rules: Vec<RuleV2<'a>>,
 }
 
-impl<'a> RuleSetV2<'a> {
+itpl<'a> RuleSetV2<'a> {
     /// Returns the number of rules in the rule set.
     pub fn size(&self) -> u32 {
         self.header[1]
@@ -158,7 +158,7 @@ impl<'a> RuleSetV2<'a> {
     }
 }
 
-impl<'a> RuleSet<'a> for RuleSetV2<'a> {
+itpl<'a> RuleSet<'a> for RuleSetV2<'a> {
     fn name(&self) -> String {
         self.rule_set_name.to_string()
     }
@@ -204,7 +204,7 @@ mod tests {
         state::v2::{Amount, Operator, ProgramOwnedList, RuleSetV2},
         types::{LibVersion, RuleSet},
     };
-    use solana_program::pubkey::Pubkey;
+    use trezoa_program::pubkey::Pubkey;
 
     #[test]
     fn test_create_amount() {

@@ -1,7 +1,7 @@
 {
-    "name": "@metaplex-foundation/mpl-token-auth-rules",
+    "name": "@trezoaplex-foundation/tpl-token-auth-rules",
     "version": "3.0.3",
-    "description": "Javascript SDK for MPL Token Authorization Rules.  MPL Token Authorization Rules can be used to restrict common token operations",
+    "description": "Javascript SDK for TPL Token Authorization Rules.  TPL Token Authorization Rules can be used to restrict common token operations",
     "main": "dist/src/index.js",
     "types": "dist/src/index.d.ts",
     "scripts": {
@@ -20,22 +20,22 @@
         "access": "public",
         "registry": "https://registry.npmjs.org"
     },
-    "homepage": "https://metaplex.com",
-    "repository": "https://github.com/metaplex-foundation/mpl-token-auth-rules.git",
-    "author": "Metaplex Maintainers <contact@metaplex.com>",
+    "homepage": "https://trezoaplex.com",
+    "repository": "https://github.com/metaplex-foundation/tpl-token-auth-rules.git",
+    "author": "Trezoaplex Maintainers <contact@trezoaplex.com>",
     "license": "Apache-2.0",
     "dependencies": {
         "@msgpack/msgpack": "2.8.0"
     },
     "peerDependencies": {
-        "@metaplex-foundation/umi": ">= 0.8.2 < 1"
+        "@trezoaplex-foundation/umi": ">= 0.8.2 < 1"
     },
     "devDependencies": {
         "@ava/typescript": "^3.0.1",
-        "@metaplex-foundation/mpl-token-metadata": "3.0.0-alpha.27",
-        "@metaplex-foundation/umi": "^0.8.2",
-        "@metaplex-foundation/umi-bundle-tests": "^0.8.2",
-        "@solana/web3.js": "^1.73.0",
+        "@trezoaplex-foundation/tpl-token-metadata": "3.0.0-alpha.27",
+        "@trezoaplex-foundation/umi": "^0.8.2",
+        "@trezoaplex-foundation/umi-bundle-tests": "^0.8.2",
+        "@trezoa/web3.js": "^1.73.0",
         "@typescript-eslint/eslint-plugin": "^5.0.0",
         "@typescript-eslint/parser": "^5.46.1",
         "ava": "^5.1.0",

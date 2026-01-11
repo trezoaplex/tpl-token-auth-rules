@@ -4,14 +4,14 @@ pub mod utils;
 
 use std::collections::HashSet;
 
-use mpl_token_auth_rules::{
+use tpl_token_auth_rules::{
     error::RuleSetError,
     instruction::{builders::ValidateBuilder, InstructionBuilder, ValidateArgs},
     payload::{Payload, PayloadType},
     state::{Rule, RuleSetV1},
 };
-use solana_program_test::tokio;
-use solana_sdk::{
+use trezoa_program_test::tokio;
+use trezoa_sdk::{
     instruction::AccountMeta, signature::Signer, signer::keypair::Keypair, system_instruction,
     transaction::Transaction,
 };
@@ -26,7 +26,7 @@ async fn program_owned_set() {
     // --------------------------------
     // Create a Rule.  The target must be owned by the program ID specified in the Rule.
     let rule = Rule::ProgramOwnedSet {
-        programs: HashSet::from_iter(vec![mpl_token_auth_rules::ID]),
+        programs: HashSet::from_iter(vec![tpl_token_auth_rules::ID]),
         field: PayloadKey::Destination.to_string(),
     };
 
@@ -52,7 +52,7 @@ async fn program_owned_set() {
     // Create a Keypair to simulate a token mint address.
     let mint = Keypair::new();
 
-    // Create an empty account owned by mpl-token-auth-rules.
+    // Create an empty account owned by tpl-token-auth-rules.
     let program_owned_account = Keypair::new();
     let rent = context.banks_client.get_rent().await.unwrap();
     let tx = Transaction::new_signed_with_payer(
@@ -61,7 +61,7 @@ async fn program_owned_set() {
             &program_owned_account.pubkey(),
             rent.minimum_balance(0),
             0,
-            &mpl_token_auth_rules::ID,
+            &tpl_token_auth_rules::ID,
         )],
         Some(&context.payer.pubkey()),
         &[&context.payer, &program_owned_account],
@@ -82,7 +82,7 @@ async fn program_owned_set() {
     assert_eq!(0, on_chain_account.data.len());
 
     // Verify account ownership.
-    assert_eq!(mpl_token_auth_rules::ID, on_chain_account.owner);
+    assert_eq!(tpl_token_auth_rules::ID, on_chain_account.owner);
 
     // Store the payload of data to validate against the rule definition.
     let payload = Payload::from([(
@@ -150,7 +150,7 @@ async fn program_owned_set() {
     assert!(on_chain_account.data.iter().any(|&x| x != 0));
 
     // Verify account ownership.
-    assert_eq!(spl_token::ID, on_chain_account.owner);
+    assert_eq!(tpl_token::ID, on_chain_account.owner);
 
     // Store the payload of data to validate against the rule definition.
     let payload = Payload::from([(
@@ -186,7 +186,7 @@ async fn program_owned_set() {
     // --------------------------------
     // Validate pass
     // --------------------------------
-    // Our destination key is going to be an account owned by the mpl-token-auth-rules program.
+    // Our destination key is going to be an account owned by the tpl-token-auth-rules program.
     // Any one will do so for convenience we just use the `RuleSet`.
     let payload = Payload::from([(
         PayloadKey::Destination.to_string(),
@@ -205,7 +205,7 @@ async fn program_owned_set() {
     assert!(on_chain_account.data.iter().any(|&x| x != 0));
 
     // Verify account ownership.
-    assert_eq!(mpl_token_auth_rules::ID, on_chain_account.owner);
+    assert_eq!(tpl_token_auth_rules::ID, on_chain_account.owner);
 
     // Create a `validate` instruction.
     let validate_ix = ValidateBuilder::new()

@@ -1,4 +1,4 @@
-use solana_program::{
+use trezoa_program::{
     msg,
     program_error::ProgramError,
     pubkey::{Pubkey, PUBKEY_BYTES},
@@ -29,7 +29,7 @@ pub struct ProgramOwnedList<'a> {
     pub programs: &'a [Pubkey],
 }
 
-impl<'a> ProgramOwnedList<'a> {
+itpl<'a> ProgramOwnedList<'a> {
     /// Deserialize a constraint from a byte array.
     pub fn from_bytes(bytes: &'a [u8]) -> Result<Self, RuleSetError> {
         let field = try_from_bytes::<Str32>(0, Str32::SIZE, bytes)?;
@@ -60,7 +60,7 @@ impl<'a> ProgramOwnedList<'a> {
     }
 }
 
-impl<'a> Constraint<'a> for ProgramOwnedList<'a> {
+itpl<'a> Constraint<'a> for ProgramOwnedList<'a> {
     fn constraint_type(&self) -> ConstraintType {
         ConstraintType::ProgramOwnedList
     }
@@ -68,13 +68,13 @@ impl<'a> Constraint<'a> for ProgramOwnedList<'a> {
     fn validate(
         &self,
         accounts: &std::collections::HashMap<
-            solana_program::pubkey::Pubkey,
-            &solana_program::account_info::AccountInfo,
+            trezoa_program::pubkey::Pubkey,
+            &trezoa_program::account_info::AccountInfo,
         >,
         payload: &crate::payload::Payload,
         _update_rule_state: bool,
-        _rule_set_state_pda: &Option<&solana_program::account_info::AccountInfo>,
-        _rule_authority: &Option<&solana_program::account_info::AccountInfo>,
+        _rule_set_state_pda: &Option<&trezoa_program::account_info::AccountInfo>,
+        _rule_authority: &Option<&trezoa_program::account_info::AccountInfo>,
     ) -> RuleResult {
         msg!("Validating ProgramOwnedList");
 
@@ -107,12 +107,12 @@ impl<'a> Constraint<'a> for ProgramOwnedList<'a> {
     }
 }
 
-impl<'a> ProgramOwnedList<'a> {
+itpl<'a> ProgramOwnedList<'a> {
     fn validate_field(
         &self,
         accounts: &std::collections::HashMap<
-            solana_program::pubkey::Pubkey,
-            &solana_program::account_info::AccountInfo,
+            trezoa_program::pubkey::Pubkey,
+            &trezoa_program::account_info::AccountInfo,
         >,
         payload: &crate::payload::Payload,
         field: String,

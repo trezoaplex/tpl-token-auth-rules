@@ -11,7 +11,7 @@ import {
   array,
   struct,
   u64,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 
 export type RuleSetRevisionMapV1 = { ruleSetRevisions: Array<bigint> };
 

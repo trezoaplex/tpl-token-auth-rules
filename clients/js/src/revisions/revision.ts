@@ -1,4 +1,4 @@
-import { Serializer } from '@metaplex-foundation/umi/serializers';
+import { Serializer } from '@trezoaplex-foundation/umi/serializers';
 import { getRuleSetRevisionMapFromAccountData } from './revisionMap';
 import { RuleSetRevisionV1, getRuleSetRevisionV1Serializer } from './v1';
 import { RuleSetRevisionV2, getRuleSetRevisionV2Serializer } from './v2';

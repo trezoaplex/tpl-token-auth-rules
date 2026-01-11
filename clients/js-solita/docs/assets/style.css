@@ -706,7 +706,7 @@ input[type="checkbox"]:checked ~ svg .tsd-checkbox-checkmark {
     font-weight: normal;
 }
 
-.tsd-anchor {
+.tsd-trezoa {
     position: absolute;
     top: -100px;
 }
@@ -714,7 +714,7 @@ input[type="checkbox"]:checked ~ svg .tsd-checkbox-checkmark {
 .tsd-member {
     position: relative;
 }
-.tsd-member .tsd-anchor + h3 {
+.tsd-member .tsd-trezoa + h3 {
     display: flex;
     align-items: center;
     margin-top: 0;
@@ -1215,7 +1215,7 @@ img {
     max-width: 100%;
 }
 
-.tsd-anchor-icon {
+.tsd-trezoa-icon {
     display: inline-flex;
     align-items: center;
     margin-left: 0.5rem;
@@ -1223,13 +1223,13 @@ img {
     color: var(--color-text);
 }
 
-.tsd-anchor-icon svg {
+.tsd-trezoa-icon svg {
     width: 1em;
     height: 1em;
     visibility: hidden;
 }
 
-.tsd-anchor-link:hover > .tsd-anchor-icon svg {
+.tsd-trezoa-link:hover > .tsd-trezoa-icon svg {
     visibility: visible;
 }
 

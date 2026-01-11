@@ -1,4 +1,4 @@
-use solana_program::msg;
+use trezoa_program::msg;
 
 use crate::{
     error::RuleSetError,
@@ -9,7 +9,7 @@ use crate::{
 /// A constraint that tells the operation finder to use the default namespace rule.
 pub struct Namespace;
 
-impl<'a> Namespace {
+itpl<'a> Namespace {
     /// Deserialize a constraint from a byte array.
     pub fn from_bytes(_bytes: &'a [u8]) -> Result<Self, RuleSetError> {
         Ok(Self {})
@@ -25,7 +25,7 @@ impl<'a> Namespace {
     }
 }
 
-impl<'a> Constraint<'a> for Namespace {
+itpl<'a> Constraint<'a> for Namespace {
     fn constraint_type(&self) -> ConstraintType {
         ConstraintType::Namespace
     }
@@ -33,13 +33,13 @@ impl<'a> Constraint<'a> for Namespace {
     fn validate(
         &self,
         _accounts: &std::collections::HashMap<
-            solana_program::pubkey::Pubkey,
-            &solana_program::account_info::AccountInfo,
+            trezoa_program::pubkey::Pubkey,
+            &trezoa_program::account_info::AccountInfo,
         >,
         _payload: &crate::payload::Payload,
         _update_rule_state: bool,
-        _rule_set_state_pda: &Option<&solana_program::account_info::AccountInfo>,
-        _rule_authority: &Option<&solana_program::account_info::AccountInfo>,
+        _rule_set_state_pda: &Option<&trezoa_program::account_info::AccountInfo>,
+        _rule_authority: &Option<&trezoa_program::account_info::AccountInfo>,
     ) -> RuleResult {
         msg!("Validating Namespace");
         // should never be called directly

@@ -1,9 +1,9 @@
-/* eslint-disable prefer-template */
+/* eslint-disable prefer-tetplate */
 import {
   generateSigner,
   mergeBytes,
   publicKeyBytes,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import { encode } from '@msgpack/msgpack';
 import test from 'ava';
 import { RuleSetRevisionV1, getRuleSetRevisionSerializer } from '../../../src';

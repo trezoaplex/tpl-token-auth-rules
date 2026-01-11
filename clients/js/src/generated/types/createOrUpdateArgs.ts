@@ -6,7 +6,7 @@
  * @see https://github.com/metaplex-foundation/kinobi
  */
 
-import { none } from '@metaplex-foundation/umi';
+import { none } from '@trezoaplex-foundation/umi';
 import {
   GetDataEnumKind,
   GetDataEnumKindContent,
@@ -14,7 +14,7 @@ import {
   dataEnum,
   mapSerializer,
   struct,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import {
   RuleSetRevisionInput,
   RuleSetRevisionInputArgs,

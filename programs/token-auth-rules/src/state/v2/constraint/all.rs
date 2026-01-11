@@ -1,4 +1,4 @@
-use solana_program::{msg, program_error::ProgramError};
+use trezoa_program::{msg, program_error::ProgramError};
 
 use crate::{
     error::RuleSetError,
@@ -17,7 +17,7 @@ pub struct All<'a> {
     pub rules: Vec<RuleV2<'a>>,
 }
 
-impl<'a> All<'a> {
+itpl<'a> All<'a> {
     /// Deserialize a constraint from a byte array.
     pub fn from_bytes(bytes: &'a [u8]) -> Result<Self, RuleSetError> {
         let size = try_from_bytes::<u64>(0, U64_BYTES, bytes)?;
@@ -61,7 +61,7 @@ impl<'a> All<'a> {
     }
 }
 
-impl<'a> Constraint<'a> for All<'a> {
+itpl<'a> Constraint<'a> for All<'a> {
     fn constraint_type(&self) -> ConstraintType {
         ConstraintType::All
     }
@@ -69,13 +69,13 @@ impl<'a> Constraint<'a> for All<'a> {
     fn validate(
         &self,
         accounts: &std::collections::HashMap<
-            solana_program::pubkey::Pubkey,
-            &solana_program::account_info::AccountInfo,
+            trezoa_program::pubkey::Pubkey,
+            &trezoa_program::account_info::AccountInfo,
         >,
         payload: &crate::payload::Payload,
         update_rule_state: bool,
-        rule_set_state_pda: &Option<&solana_program::account_info::AccountInfo>,
-        rule_authority: &Option<&solana_program::account_info::AccountInfo>,
+        rule_set_state_pda: &Option<&trezoa_program::account_info::AccountInfo>,
+        rule_authority: &Option<&trezoa_program::account_info::AccountInfo>,
     ) -> RuleResult {
         msg!("Validating All");
 

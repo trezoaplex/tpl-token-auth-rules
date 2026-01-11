@@ -3,7 +3,7 @@ target/
 .DS_Store
 **/.DS_Store
 .amman/
-.anchor/
+.trezoa/
 .crates/
 .bin/
 

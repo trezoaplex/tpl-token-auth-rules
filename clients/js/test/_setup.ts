@@ -1,5 +1,5 @@
 /* eslint-disable import/no-extraneous-dependencies */
-import { mplTokenMetadata } from '@metaplex-foundation/mpl-token-metadata';
+import { tplTokenMetadata } from '@trezoaplex-foundation/tpl-token-metadata';
 import {
   Context,
   Pda,
@@ -8,22 +8,22 @@ import {
   createUmi as baseCreateUmi,
   publicKey,
   publicKeyBytes,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   createUmi as baseTestCreateUmi,
   testPlugins,
-} from '@metaplex-foundation/umi-bundle-tests';
-import { base16, string } from '@metaplex-foundation/umi/serializers';
-import { RuleV2, getRuleV2Serializer, mplTokenAuthRules } from '../src';
+} from '@trezoaplex-foundation/umi-bundle-tests';
+import { base16, string } from '@trezoaplex-foundation/umi/serializers';
+import { RuleV2, getRuleV2Serializer, tplTokenAuthRules } from '../src';
 
 export const createUmi = async () =>
-  (await baseTestCreateUmi()).use(mplTokenAuthRules()).use(mplTokenMetadata());
+  (await baseTestCreateUmi()).use(tplTokenAuthRules()).use(tplTokenMetadata());
 
 export const createUmiSync = () =>
   baseCreateUmi()
     .use(testPlugins())
-    .use(mplTokenAuthRules())
-    .use(mplTokenMetadata());
+    .use(tplTokenAuthRules())
+    .use(tplTokenMetadata());
 
 export const serializeRuleV2AsHex = (rule: RuleV2): string => {
   const serializedRule = getRuleV2Serializer().serialize(rule);

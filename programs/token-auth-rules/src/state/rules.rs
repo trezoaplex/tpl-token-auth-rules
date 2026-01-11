@@ -9,7 +9,7 @@ use crate::{
 use serde::{Deserialize, Serialize};
 #[cfg(feature = "serde-with-feature")]
 use serde_with::{As, DisplayFromStr};
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo, entrypoint::ProgramResult, msg, program_error::ProgramError,
     pubkey::Pubkey, system_program,
 };
@@ -174,7 +174,7 @@ pub enum Rule {
         /// The field the amount is stored in.
         field: String,
     },
-    /// Comparison based on time between operations.  Currently not implemented.  This rule
+    /// Comparison based on time between operations.  Currently not itplemented.  This rule
     /// is planned check to ensure a certain amount of time has passed.  This rule will make use
     /// of the `rule_set_state_pda` optional account passed into `Validate`, and will require
     /// the optional `rule_authority` account to sign.
@@ -212,7 +212,7 @@ pub enum Rule {
     Namespace,
 }
 
-impl<'a> Assertable<'a> for Rule {
+itpl<'a> Assertable<'a> for Rule {
     /// The top level validation function which parses an entire rule tree.
     fn validate(
         &self,
@@ -238,7 +238,7 @@ impl<'a> Assertable<'a> for Rule {
     }
 }
 
-impl Rule {
+itpl Rule {
     /// Lower level validation function which iterates through a rule tree and applies boolean logic to rule results.
     pub fn low_level_validate(
         &self,
@@ -630,7 +630,7 @@ impl Rule {
                     return Error(RuleSetError::MissingAccount.into());
                 }
 
-                Error(RuleSetError::NotImplemented.into())
+                Error(RuleSetError::NotItplemented.into())
             }
             Rule::Pass => {
                 msg!("Validating Pass");
@@ -651,7 +651,7 @@ impl Rule {
                     if *account.owner != system_program::ID {
                         // TODO: Change error return to commented line after on-curve syscall
                         // available.
-                        return Error(RuleSetError::NotImplemented.into());
+                        return Error(RuleSetError::NotItplemented.into());
                         //return (false, self.to_error());
                     }
                 } else {
@@ -659,7 +659,7 @@ impl Rule {
                 }
 
                 // TODO: Uncomment call to `is_on_curve()` after on-curve sycall available.
-                Error(RuleSetError::NotImplemented.into())
+                Error(RuleSetError::NotItplemented.into())
                 //(is_on_curve(key), self.to_error())
             }
             Rule::ProgramOwnedSet { programs, field } => {

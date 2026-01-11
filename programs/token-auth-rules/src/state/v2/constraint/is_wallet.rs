@@ -1,4 +1,4 @@
-use solana_program::{msg, system_program};
+use trezoa_program::{msg, system_program};
 
 use crate::{
     error::RuleSetError,
@@ -23,7 +23,7 @@ pub struct IsWallet<'a> {
     pub field: &'a Str32,
 }
 
-impl<'a> IsWallet<'a> {
+itpl<'a> IsWallet<'a> {
     /// Deserialize a constraint from a byte array.
     pub fn from_bytes(bytes: &'a [u8]) -> Result<Self, RuleSetError> {
         let field = try_from_bytes::<Str32>(0, Str32::SIZE, bytes)?;
@@ -47,7 +47,7 @@ impl<'a> IsWallet<'a> {
     }
 }
 
-impl<'a> Constraint<'a> for IsWallet<'a> {
+itpl<'a> Constraint<'a> for IsWallet<'a> {
     fn constraint_type(&self) -> ConstraintType {
         ConstraintType::IsWallet
     }
@@ -55,13 +55,13 @@ impl<'a> Constraint<'a> for IsWallet<'a> {
     fn validate(
         &self,
         accounts: &std::collections::HashMap<
-            solana_program::pubkey::Pubkey,
-            &solana_program::account_info::AccountInfo,
+            trezoa_program::pubkey::Pubkey,
+            &trezoa_program::account_info::AccountInfo,
         >,
         payload: &crate::payload::Payload,
         _update_rule_state: bool,
-        _rule_set_state_pda: &Option<&solana_program::account_info::AccountInfo>,
-        _rule_authority: &Option<&solana_program::account_info::AccountInfo>,
+        _rule_set_state_pda: &Option<&trezoa_program::account_info::AccountInfo>,
+        _rule_authority: &Option<&trezoa_program::account_info::AccountInfo>,
     ) -> RuleResult {
         msg!("Validating IsWallet");
 
@@ -77,7 +77,7 @@ impl<'a> Constraint<'a> for IsWallet<'a> {
             if *account.owner != system_program::ID {
                 // TODO: Change error return to commented line after on-curve syscall
                 // available.
-                return RuleResult::Error(RuleSetError::NotImplemented.into());
+                return RuleResult::Error(RuleSetError::NotItplemented.into());
                 //return (false, self.to_error());
             }
         } else {
@@ -85,7 +85,7 @@ impl<'a> Constraint<'a> for IsWallet<'a> {
         }
 
         // TODO: Uncomment call to `is_on_curve()` after on-curve sycall available.
-        RuleResult::Error(RuleSetError::NotImplemented.into())
+        RuleResult::Error(RuleSetError::NotItplemented.into())
         //(is_on_curve(key), self.to_error())
     }
 }

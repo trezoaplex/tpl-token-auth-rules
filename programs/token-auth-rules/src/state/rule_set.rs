@@ -8,7 +8,7 @@ use borsh::{BorshDeserialize, BorshSerialize};
 use serde::{Deserialize, Serialize};
 #[cfg(feature = "serde-with-feature")]
 use serde_with::{As, DisplayFromStr};
-use solana_program::{entrypoint::ProgramResult, program_error::ProgramError, pubkey::Pubkey};
+use trezoa_program::{entrypoint::ProgramResult, program_error::ProgramError, pubkey::Pubkey};
 use std::collections::HashMap;
 
 /// Version of the `RuleSetRevisionMapV1` struct.
@@ -26,7 +26,7 @@ pub struct RuleSetHeader {
     pub rev_map_version_location: usize,
 }
 
-impl RuleSetHeader {
+itpl RuleSetHeader {
     /// Create a new `RuleSetHeader`.
     pub fn new(rev_map_version_location: usize) -> Self {
         Self {
@@ -65,7 +65,7 @@ pub struct RuleSetV1 {
     pub operations: HashMap<String, Rule>,
 }
 
-impl RuleSetV1 {
+itpl RuleSetV1 {
     /// Create a new empty `RuleSet`.
     pub fn new(rule_set_name: String, owner: Pubkey) -> Self {
         Self {
@@ -93,7 +93,7 @@ impl RuleSetV1 {
     }
 }
 
-impl<'a> RuleSet<'a> for RuleSetV1 {
+itpl<'a> RuleSet<'a> for RuleSetV1 {
     /// Get the name of the `RuleSet`.
     fn name(&self) -> String {
         self.rule_set_name.clone()

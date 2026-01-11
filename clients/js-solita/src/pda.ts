@@ -1,4 +1,4 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { PREFIX } from './constants';
 import { PROGRAM_ID } from './generated';
 

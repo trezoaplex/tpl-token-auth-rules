@@ -9,7 +9,7 @@ function getAccount(accountBinary) {
 module.exports = {
   validator: {
     commitment: "processed",
-    accountsCluster: "https://api.mainnet-beta.solana.com/",
+    accountsCluster: "https://api.mainnet-beta.trezoa.com/",
     programs: [
       {
         label: "Token Auth Rules",
@@ -19,7 +19,7 @@ module.exports = {
     ],
     accounts: [
       {
-        label: "Metaplex Default RuleSet",
+        label: "Trezoaplex Default RuleSet",
         accountId: "eBJLFYPxJmMGKuFwpDWkzxZeUrad92kZRC5BJLpzyT9",
         deployPath: getAccount("metaplex-default-ruleset.bin"),
         executable: false,

@@ -1,4 +1,4 @@
-use solana_program::msg;
+use trezoa_program::msg;
 
 use crate::{
     error::RuleSetError,
@@ -12,7 +12,7 @@ pub struct Not<'a> {
     pub rule: RuleV2<'a>,
 }
 
-impl<'a> Not<'a> {
+itpl<'a> Not<'a> {
     /// Deserialize a constraint from a byte array.
     pub fn from_bytes(bytes: &'a [u8]) -> Result<Self, RuleSetError> {
         let rule = RuleV2::from_bytes(bytes)?;
@@ -34,7 +34,7 @@ impl<'a> Not<'a> {
     }
 }
 
-impl<'a> Constraint<'a> for Not<'a> {
+itpl<'a> Constraint<'a> for Not<'a> {
     fn constraint_type(&self) -> ConstraintType {
         ConstraintType::Not
     }
@@ -42,13 +42,13 @@ impl<'a> Constraint<'a> for Not<'a> {
     fn validate(
         &self,
         accounts: &std::collections::HashMap<
-            solana_program::pubkey::Pubkey,
-            &solana_program::account_info::AccountInfo,
+            trezoa_program::pubkey::Pubkey,
+            &trezoa_program::account_info::AccountInfo,
         >,
         payload: &crate::payload::Payload,
         update_rule_state: bool,
-        rule_set_state_pda: &Option<&solana_program::account_info::AccountInfo>,
-        rule_authority: &Option<&solana_program::account_info::AccountInfo>,
+        rule_set_state_pda: &Option<&trezoa_program::account_info::AccountInfo>,
+        rule_authority: &Option<&trezoa_program::account_info::AccountInfo>,
     ) -> RuleResult {
         msg!("Validating Not");
 

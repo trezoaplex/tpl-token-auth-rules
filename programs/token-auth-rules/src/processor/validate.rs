@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo, entrypoint::ProgramResult, program_error::ProgramError,
     pubkey::Pubkey,
 };
@@ -14,7 +14,7 @@ use crate::{
     utils::{assert_derivation, get_existing_revision_map},
 };
 
-// Function to match on `ValidateArgs` version and call correct implementation.
+// Function to match on `ValidateArgs` version and call correct itplementation.
 pub(crate) fn validate<'a>(
     program_id: &Pubkey,
     accounts: &'a [AccountInfo<'a>],
@@ -27,7 +27,7 @@ pub(crate) fn validate<'a>(
     }
 }
 
-/// V1 implementation of the `validate` instruction.
+/// V1 itplementation of the `validate` instruction.
 fn validate_v1(program_id: &Pubkey, ctx: Context<Validate>, args: ValidateArgs) -> ProgramResult {
     // Get the V1 arguments for the instruction.
     let ValidateArgs::V1 {

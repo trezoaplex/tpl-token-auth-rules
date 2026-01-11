@@ -16,6 +16,6 @@ pub mod types;
 #[deny(missing_docs)]
 pub mod utils;
 
-pub use solana_program;
+pub use trezoa_program;
 
-solana_program::declare_id!("auth9SigNpDKz4sJJ1DfCTuZrZNSAgh9sFD3rboVmgg");
+trezoa_program::declare_id!("auth9SigNpDKz4sJJ1DfCTuZrZNSAgh9sFD3rboVmgg");

@@ -3,7 +3,7 @@ import {
   mergeBytes,
   struct,
   u32,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import { RuleTypeV2, getRuleTypeV2AsString } from './ruleType';
 
 export type RuleHeaderV2 = { type: number; length: number };

@@ -1,4 +1,4 @@
-use mpl_token_auth_rules::{
+use tpl_token_auth_rules::{
     instruction::{
         builders::{CreateOrUpdateBuilder, PuffRuleSetBuilder, WriteToBufferBuilder},
         CreateOrUpdateArgs, InstructionBuilder, PuffRuleSetArgs, WriteToBufferArgs,
@@ -8,9 +8,9 @@ use mpl_token_auth_rules::{
 };
 use rmp_serde::Serializer;
 use serde::Serialize;
-use solana_program::{instruction::Instruction, pubkey::Pubkey};
-use solana_program_test::{BanksClientError, ProgramTest, ProgramTestContext};
-use solana_sdk::{
+use trezoa_program::{instruction::Instruction, pubkey::Pubkey};
+use trezoa_program_test::{BanksClientError, ProgramTest, ProgramTestContext};
+use trezoa_sdk::{
     compute_budget::ComputeBudgetInstruction, program_pack::Pack, signature::Signer,
     signer::keypair::Keypair, system_instruction, transaction::Transaction,
 };
@@ -32,7 +32,7 @@ pub enum TransferScenario {
     WalletToWallet,
 }
 
-impl Display for TransferScenario {
+itpl Display for TransferScenario {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Holder => write!(f, "Owner"),
@@ -52,7 +52,7 @@ pub enum UpdateScenario {
     Proxy,
 }
 
-impl Display for UpdateScenario {
+itpl Display for UpdateScenario {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             UpdateScenario::MetadataAuth => write!(f, "MetadataAuth"),
@@ -91,7 +91,7 @@ pub enum DelegateScenario {
     Token(TokenDelegateRole),
 }
 
-impl Display for DelegateScenario {
+itpl Display for DelegateScenario {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let message = match self {
             Self::Metadata(role) => match role {
@@ -125,7 +125,7 @@ pub enum Operation {
     DelegateNamespace,
 }
 
-impl ToString for Operation {
+itpl ToString for Operation {
     fn to_string(&self) -> String {
         match self {
             Self::Transfer { scenario } => format!("Transfer:{}", scenario),
@@ -173,7 +173,7 @@ pub enum PayloadKey {
     DestinationProof,
 }
 
-impl ToString for PayloadKey {
+itpl ToString for PayloadKey {
     fn to_string(&self) -> String {
         match self {
             PayloadKey::Amount => "Amount",
@@ -195,7 +195,7 @@ impl ToString for PayloadKey {
 }
 
 pub fn program_test() -> ProgramTest {
-    ProgramTest::new("mpl_token_auth_rules", mpl_token_auth_rules::id(), None)
+    ProgramTest::new("tpl_token_auth_rules", tpl_token_auth_rules::id(), None)
 }
 
 #[macro_export]
@@ -222,7 +222,7 @@ pub async fn create_rule_set_on_chain_with_loc(
 ) -> Pubkey {
     // Find RuleSet PDA.
     let (rule_set_addr, _rule_set_bump) =
-        mpl_token_auth_rules::pda::find_rule_set_address(context.payer.pubkey(), rule_set_name);
+        tpl_token_auth_rules::pda::find_rule_set_address(context.payer.pubkey(), rule_set_name);
 
     // Serialize the RuleSet using RMP serde.
     let mut serialized_rule_set = Vec::new();
@@ -294,7 +294,7 @@ pub async fn create_rule_set_on_chain_serialized(
 ) -> Pubkey {
     // Find RuleSet PDA.
     let (rule_set_addr, _rule_set_bump) =
-        mpl_token_auth_rules::pda::find_rule_set_address(context.payer.pubkey(), rule_set_name);
+        tpl_token_auth_rules::pda::find_rule_set_address(context.payer.pubkey(), rule_set_name);
 
     // Create a `create_or_update` instruction.
     let create_ix = CreateOrUpdateBuilder::new()
@@ -359,13 +359,13 @@ pub async fn create_big_rule_set_on_chain_with_loc(
     column: u32,
 ) -> Pubkey {
     // Find RuleSet PDA.
-    let (rule_set_addr, _rule_set_bump) = mpl_token_auth_rules::pda::find_rule_set_address(
+    let (rule_set_addr, _rule_set_bump) = tpl_token_auth_rules::pda::find_rule_set_address(
         context.payer.pubkey(),
         rule_set_name.clone(),
     );
 
     let (buffer_pda, _buffer_bump) =
-        mpl_token_auth_rules::pda::find_buffer_address(context.payer.pubkey());
+        tpl_token_auth_rules::pda::find_buffer_address(context.payer.pubkey());
 
     let mut overwrite = true;
     for serialized_rule_set_chunk in serialized_rule_set.chunks(750) {
@@ -602,10 +602,10 @@ macro_rules! assert_custom_error {
         );
 
         match $error {
-            solana_program_test::BanksClientError::TransactionError(
-                solana_sdk::transaction::TransactionError::InstructionError(
+            trezoa_program_test::BanksClientError::TransactionError(
+                trezoa_sdk::transaction::TransactionError::InstructionError(
                     _,
-                    solana_program::instruction::InstructionError::Custom(x),
+                    trezoa_program::instruction::InstructionError::Custom(x),
                 ),
             ) => match num_traits::FromPrimitive::from_i32(x as i32) {
                 Some($matcher) => assert!(true),
@@ -645,12 +645,12 @@ pub async fn create_mint(
             system_instruction::create_account(
                 &context.payer.pubkey(),
                 &mint.pubkey(),
-                rent.minimum_balance(spl_token::state::Mint::LEN),
-                spl_token::state::Mint::LEN as u64,
-                &spl_token::id(),
+                rent.minimum_balance(tpl_token::state::Mint::LEN),
+                tpl_token::state::Mint::LEN as u64,
+                &tpl_token::id(),
             ),
-            spl_token::instruction::initialize_mint(
-                &spl_token::id(),
+            tpl_token::instruction::initialize_mint(
+                &tpl_token::id(),
                 &mint.pubkey(),
                 manager,
                 freeze_authority,
@@ -679,7 +679,7 @@ pub async fn create_associated_token_account(
                 &context.payer.pubkey(),
                 &wallet.pubkey(),
                 token_mint,
-                &spl_token::ID,
+                &tpl_token::ID,
             ),
         ],
         Some(&context.payer.pubkey()),
@@ -716,10 +716,10 @@ pub fn create_test_merkle_tree_from_one_leaf(leaf: &Pubkey, levels: usize) -> Me
     for i in 0..levels {
         if computed_hash <= proof[i] {
             // Hash(current computed hash + current element of the proof).
-            computed_hash = solana_program::keccak::hashv(&[&[0x01], &computed_hash, &proof[i]]).0;
+            computed_hash = trezoa_program::keccak::hashv(&[&[0x01], &computed_hash, &proof[i]]).0;
         } else {
             // Hash(current element of the proof + current computed hash).
-            computed_hash = solana_program::keccak::hashv(&[&[0x01], &proof[i], &computed_hash]).0;
+            computed_hash = trezoa_program::keccak::hashv(&[&[0x01], &proof[i], &computed_hash]).0;
         }
 
         proof.push(computed_hash)

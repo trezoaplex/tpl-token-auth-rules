@@ -14,13 +14,13 @@ import {
   TransactionBuilder,
   none,
   transactionBuilder,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   Serializer,
   mapSerializer,
   struct,
   u8,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import {
   RuleSetRevisionInput,
   RuleSetRevisionInputArgs,
@@ -40,7 +40,7 @@ export type CreateOrUpdateV1InstructionAccounts = {
   ruleSetPda: PublicKey | Pda;
   /** System program */
   systemProgram?: PublicKey | Pda;
-  /** The buffer to copy a complete ruleset from */
+  /** The buffer to copy a cotplete ruleset from */
   bufferPda?: PublicKey | Pda;
 };
 
@@ -95,7 +95,7 @@ export function createOrUpdateV1(
 ): TransactionBuilder {
   // Program ID.
   const programId = context.programs.getPublicKey(
-    'mplTokenAuthRules',
+    'tplTokenAuthRules',
     'auth9SigNpDKz4sJJ1DfCTuZrZNSAgh9sFD3rboVmgg'
   );
 

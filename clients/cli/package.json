@@ -1,11 +1,11 @@
 {
-    "name": "@metaplex-foundation/mpl-token-auth-rules-cli",
+    "name": "@trezoaplex-foundation/tpl-token-auth-rules-cli",
     "version": "1.0.0",
     "main": "auth.ts",
-    "description": "JavaScript CLI for MPL Token Authorization Rules.",
-    "homepage": "https://metaplex.com",
-    "repository": "https://github.com/metaplex-foundation/mpl-token-auth-rules.git",
-    "author": "Metaplex Maintainers <contact@metaplex.com>",
+    "description": "JavaScript CLI for TPL Token Authorization Rules.",
+    "homepage": "https://trezoaplex.com",
+    "repository": "https://github.com/metaplex-foundation/tpl-token-auth-rules.git",
+    "author": "Trezoaplex Maintainers <contact@trezoaplex.com>",
     "license": "Apache-2.0",
     "scripts": {
         "start": "ts-node src/auth.ts",
@@ -15,10 +15,10 @@
         "refresh": "rm -rf ./node_modules ./package-lock.json && yarn"
     },
     "dependencies": {
-        "@metaplex-foundation/mpl-token-auth-rules": "file:../js-solita",
+        "@trezoaplex-foundation/tpl-token-auth-rules": "file:../js-solita",
         "@msgpack/msgpack": "^2.8.0",
-        "@solana/spl-token": "^0.3.4",
-        "@solana/web3.js": "^1.56.2",
+        "@trezoa/tpl-token": "^0.3.4",
+        "@trezoa/web3.js": "^1.56.2",
         "@types/node": "^18.7.14",
         "chalk": "4.1.2",
         "clear": "^0.1.0",

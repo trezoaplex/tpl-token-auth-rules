@@ -1,7 +1,7 @@
-import { UmiPlugin } from '@metaplex-foundation/umi';
+import { UmiPlugin } from '@trezoaplex-foundation/umi';
 import { createMplTokenAuthRulesProgram } from './generated';
 
-export const mplTokenAuthRules = (): UmiPlugin => ({
+export const tplTokenAuthRules = (): UmiPlugin => ({
   install(umi) {
     umi.programs.add(createMplTokenAuthRulesProgram(), false);
   },

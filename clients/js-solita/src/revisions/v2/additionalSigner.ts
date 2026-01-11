@@ -1,4 +1,4 @@
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { Base58PublicKey, toBase58PublicKey } from './base58PublicKey';
 import { deserializePublicKey, serializePublicKey } from './helpers';
 import { serializeRuleHeaderV2 } from './rule';

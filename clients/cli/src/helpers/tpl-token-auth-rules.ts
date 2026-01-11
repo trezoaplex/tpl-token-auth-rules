@@ -5,7 +5,7 @@ import {
   SystemProgram,
   SYSVAR_INSTRUCTIONS_PUBKEY,
   Transaction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { findRuleSetPDA } from './pda';
 import {
   createCreateOrUpdateInstruction,
@@ -15,7 +15,7 @@ import {
   findRuleSetBufferPDA,
   Payload,
   PROGRAM_ID,
-} from '@metaplex-foundation/mpl-token-auth-rules';
+} from '@trezoaplex-foundation/tpl-token-auth-rules';
 
 const PUFF_CHUNK_SIZE = 10_000;
 const CHUNK_SIZE = 900;

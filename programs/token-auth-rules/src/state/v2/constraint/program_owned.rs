@@ -1,4 +1,4 @@
-use solana_program::{
+use trezoa_program::{
     msg,
     program_error::ProgramError,
     pubkey::{Pubkey, PUBKEY_BYTES},
@@ -29,7 +29,7 @@ pub struct ProgramOwned<'a> {
     pub field: &'a Str32,
 }
 
-impl<'a> ProgramOwned<'a> {
+itpl<'a> ProgramOwned<'a> {
     /// Deserialize a constraint from a byte array.
     pub fn from_bytes(bytes: &'a [u8]) -> Result<Self, RuleSetError> {
         let program = try_from_bytes::<Pubkey>(0, PUBKEY_BYTES, bytes)?;
@@ -58,7 +58,7 @@ impl<'a> ProgramOwned<'a> {
     }
 }
 
-impl<'a> Constraint<'a> for ProgramOwned<'a> {
+itpl<'a> Constraint<'a> for ProgramOwned<'a> {
     fn constraint_type(&self) -> ConstraintType {
         ConstraintType::ProgramOwned
     }
@@ -66,13 +66,13 @@ impl<'a> Constraint<'a> for ProgramOwned<'a> {
     fn validate(
         &self,
         accounts: &std::collections::HashMap<
-            solana_program::pubkey::Pubkey,
-            &solana_program::account_info::AccountInfo,
+            trezoa_program::pubkey::Pubkey,
+            &trezoa_program::account_info::AccountInfo,
         >,
         payload: &crate::payload::Payload,
         _update_rule_state: bool,
-        _rule_set_state_pda: &Option<&solana_program::account_info::AccountInfo>,
-        _rule_authority: &Option<&solana_program::account_info::AccountInfo>,
+        _rule_set_state_pda: &Option<&trezoa_program::account_info::AccountInfo>,
+        _rule_authority: &Option<&trezoa_program::account_info::AccountInfo>,
     ) -> RuleResult {
         msg!("Validating ProgramOwned");
 

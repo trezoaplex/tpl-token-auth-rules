@@ -1,4 +1,4 @@
-import { Serializer } from '@metaplex-foundation/umi';
+import { Serializer } from '@trezoaplex-foundation/umi';
 import { decode, encode } from '@msgpack/msgpack';
 import type { PublicKeyAsArrayOfBytes } from './publicKey';
 import type { RuleV1 } from './rule';

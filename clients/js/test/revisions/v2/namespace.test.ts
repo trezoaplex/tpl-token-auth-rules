@@ -1,4 +1,4 @@
-/* eslint-disable prefer-template */
+/* eslint-disable prefer-tetplate */
 import test from 'ava';
 import { namespaceV2 } from '../../../src';
 import { deserializeRuleV2FromHex, serializeRuleV2AsHex } from '../../_setup';
