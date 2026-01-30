@@ -24,7 +24,7 @@ use trezoa_program::{
 //use trezoa_zk_token_sdk::curve25519::curve_syscall_traits::CURVE25519_EDWARDS;
 
 /// Create account almost from scratch, lifted from
-/// <https://github.com/trezoa-labs/trezoa-program-library/tree/master/associated-token-account/program/src/processor.rs#L51-L98>
+/// <https://github.com/trezoa-team/trezoa-program-library/tree/master/associated-token-account/program/src/processor.rs#L51-L98>
 #[inline(always)]
 pub fn create_or_allocate_account_raw<'a>(
     program_id: Pubkey,
