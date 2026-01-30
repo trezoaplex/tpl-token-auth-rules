@@ -21,7 +21,7 @@ module.exports = {
       {
         label: "Trezoaplex Default RuleSet",
         accountId: "eBJLFYPxJmMGKuFwpDWkzxZeUrad92kZRC5BJLpzyT9",
-        deployPath: getAccount("metaplex-default-ruleset.bin"),
+        deployPath: getAccount("trezoaplex-default-ruleset.bin"),
         executable: false,
       },
     ],
