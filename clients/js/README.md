@@ -1,4 +1,4 @@
-# JavaScript client for Mpl Token Auth Rules
+# JavaScript client for Tpl Token Auth Rules
 
 A Umi-compatible JavaScript library for the trezoa.
 
